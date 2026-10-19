@@ -1,0 +1,23 @@
+# On the "Pay by UPI" screen: submit UTR + test screenshot, wait for the "waiting" result, leave it.
+appId: com.mantapa.app
+---
+- assertVisible: 'Pay ₹.* via UPI'
+- scrollUntilVisible:
+    element: 'Add screenshot'
+- tapOn:
+    id: 'input-utr'
+- inputText: '123456789012'
+- hideKeyboard
+- tapOn: 'Add screenshot'
+# First thumbnail in the system photo picker (it fills in a moment after opening).
+- retry:
+    maxRetries: 5
+    commands:
+      - tapOn:
+          point: 15%,52%
+      - assertVisible: 'Submit payment details'
+- tapOn: 'Submit payment details'
+- extendedWaitUntil:
+    visible: 'Waiting for the hall to confirm'
+    timeout: 30000
+- assertVisible: '.*123456789012.*'

@@ -1,0 +1,7 @@
+# min_supported_version above the installed app (setup/version_gate.sql sets 9.0.0): blocking update screen.
+appId: com.mantapa.app
+---
+- runFlow: _sub/launch.yaml
+- assertVisible: 'Update Mantapa to continue'
+- assertVisible: 'This version is no longer supported.*'
+- assertNotVisible: 'Browse halls first'

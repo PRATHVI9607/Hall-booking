@@ -1,0 +1,66 @@
+name: Backup prod database
+
+# Nightly pg_dump of prod plus the private Storage buckets (payment proofs, UPI QR images),
+# encrypted with age, kept 14 days as a private workflow artifact.
+# Restore: docs/runbooks/restore-backup.md. Spec: PRD §20.
+on:
+  schedule:
+    - cron: '30 20 * * *' # 02:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_PROD_DB_URL: ${{ secrets.SUPABASE_PROD_DB_URL }}
+      AGE_PUBLIC_KEY: ${{ secrets.AGE_PUBLIC_KEY }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_PROD_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_PROD_SERVICE_ROLE_KEY }}
+      PG_MAJOR: '17'
+    steps:
+      - name: Check secrets
+        run: |
+          [ -n "$SUPABASE_PROD_DB_URL" ] || { echo "::error::SUPABASE_PROD_DB_URL is not set"; exit 1; }
+          [ -n "$SUPABASE_URL" ] || { echo "::error::SUPABASE_PROD_URL is not set"; exit 1; }
+          [ -n "$SUPABASE_SERVICE_ROLE_KEY" ] || { echo "::error::SUPABASE_PROD_SERVICE_ROLE_KEY is not set"; exit 1; }
+          [[ "$AGE_PUBLIC_KEY" == age1* ]] || { echo "::error::AGE_PUBLIC_KEY must be an age public key (age1...)"; exit 1; }
+      - name: Install age
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age
+      # pg_dump must match the server's major version (PG_MAJOR; check Dashboard > Database). It runs
+      # from the official image and streams into age: no plaintext dump touches disk. public, auth
+      # and storage (metadata only; Storage objects are NOT in a DB dump). The URL stays in the env
+      # and pg_dump stderr is hidden so a connection error cannot echo it.
+      - name: Dump and encrypt
+        run: |
+          set -eo pipefail
+          stamp=$(date -u +%Y%m%dT%H%M%SZ)
+          mkdir out
+          docker run --rm -e SUPABASE_PROD_DB_URL "postgres:$PG_MAJOR" \
+            sh -c 'pg_dump "$SUPABASE_PROD_DB_URL" -Fc --no-owner --no-privileges --schema=public --schema=auth --schema=storage' \
+            2>/dev/null | age -r "$AGE_PUBLIC_KEY" -o "out/mantapa-prod-$stamp.dump.age"
+          size=$(stat -c %s "out/mantapa-prod-$stamp.dump.age")
+          [ "$size" -gt 1024 ] || { echo "::error::backup suspiciously small ($size bytes)"; exit 1; }
+          echo "encrypted backup: $size bytes"
+          echo "BACKUP_NAME=mantapa-prod-$stamp" >> "$GITHUB_ENV"
+      # Storage objects are not in a DB dump. Downloaded to the runner's temp dir (discarded after the
+      # job), tarred and encrypted; only the .age file is uploaded. Restore: restore-backup.md.
+      - name: Back up Storage and encrypt
+        run: |
+          set -eo pipefail
+          stamp=${BACKUP_NAME#mantapa-prod-}
+          dir=$(mktemp -d)
+          .github/scripts/backup-storage.sh "$dir" payment-proofs payment-qr
+          tar -C "$dir" -cf - . | age -r "$AGE_PUBLIC_KEY" -o "out/mantapa-storage-$stamp.tar.age"
+          size=$(stat -c %s "out/mantapa-storage-$stamp.tar.age")
+          [ "$size" -gt 100 ] || { echo "::error::storage backup suspiciously small ($size bytes)"; exit 1; }
+          echo "encrypted storage backup: $size bytes"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ env.BACKUP_NAME }}
+          path: out/*.age
+          retention-days: 14
+          if-no-files-found: error

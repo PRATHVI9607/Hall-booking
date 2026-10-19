@@ -1,0 +1,7 @@
+# Manager account signed in on the customer tabs -> manager mode (Today tab).
+appId: com.mantapa.app
+---
+- tapOn: 'Profile'
+- tapOn: 'Switch to manager mode'
+- extendedWaitUntil:
+    visible: 'Today'

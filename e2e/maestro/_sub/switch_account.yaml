@@ -1,0 +1,5 @@
+# From the customer tabs: sign out, sign in as ${EMAIL}.
+appId: com.mantapa.app
+---
+- runFlow: logout.yaml
+- runFlow: login_from_profile.yaml

@@ -1,0 +1,46 @@
+# Customer books an instant hall, pays by UPI (UTR + screenshot), manager confirms, customer sees Confirmed.
+# Needs: e2e/prepare.sh (DB reset + test screenshot in the gallery).
+appId: com.mantapa.app
+---
+- runFlow: _sub/launch.yaml
+- runFlow:
+    file: _sub/login.yaml
+    env:
+      EMAIL: customer@mantapa.test
+- tapOn: 'Sri Krishna Convention Hall.*'
+- tapOn: 'Check dates'
+- tapOn: '.*Available, 3 of 3 free'
+- tapOn: 'Morning.*'
+- tapOn: 'Continue'
+- tapOn: 'Wedding'
+- tapOn: 'Continue'
+- scrollUntilVisible:
+    element: "I've read the cancellation and refund policy"
+- tapOn: "I've read the cancellation and refund policy"
+- assertVisible: 'Pay ₹13,950 advance'
+- tapOn: 'Pay ₹13,950 advance'
+# Pay screen: advance is exact, hold timer runs.
+- extendedWaitUntil:
+    visible: 'Pay by UPI'
+    timeout: 20000
+- assertVisible: 'Pay ₹13,950 via UPI'
+- copyTextFrom:
+    text: 'MNT-.*'
+- evalScript: ${output.code = maestro.copiedText}
+- runFlow: _sub/pay_utr.yaml
+# Manager confirms.
+- runFlow:
+    file: _sub/switch_account.yaml
+    env:
+      EMAIL: manager@mantapa.test
+- runFlow: _sub/manager_mode.yaml
+- runFlow: _sub/manager_confirm.yaml
+# Customer sees Confirmed.
+- runFlow: _sub/manager_exit.yaml
+- runFlow:
+    file: _sub/switch_account.yaml
+    env:
+      EMAIL: customer@mantapa.test
+- tapOn: 'Bookings'
+- assertVisible: 'Confirmed'
+- assertVisible: '${output.code}.*'

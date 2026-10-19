@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* "Monsoon Calm" colors as RGB channels (PRD §13.1). Mirrored in src/theme/tokens.ts. */
+:root {
+  --color-bg: 244 246 245;
+  --color-surface: 255 255 255;
+  --color-surface-2: 234 239 236;
+  --color-ink: 21 32 28;
+  --color-ink-muted: 92 105 100;
+  --color-line: 220 227 223;
+  --color-accent: 46 106 85;
+  --color-accent-ink: 255 255 255;
+  --color-info: 88 107 158;
+  --color-warn: 151 96 16;
+  --color-danger: 179 65 47;
+  --color-booked: 154 166 161;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: 14 20 18;
+    --color-surface: 22 29 26;
+    --color-surface-2: 30 39 35;
+    --color-ink: 231 238 234;
+    --color-ink-muted: 154 168 162;
+    --color-line: 38 48 44;
+    --color-accent: 124 196 164;
+    --color-accent-ink: 14 20 18;
+    --color-info: 157 176 224;
+    --color-warn: 227 180 106;
+    --color-danger: 240 139 120;
+    --color-booked: 74 86 81;
+  }
+}

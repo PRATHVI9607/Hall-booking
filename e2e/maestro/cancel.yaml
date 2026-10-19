@@ -1,0 +1,53 @@
+# Customer cancels a paid booking (50% tier): exact refund shown, refund UPI ID entered, manager marks the
+# refund sent in cash, customer confirms received.
+appId: com.mantapa.app
+---
+- runFlow: _sub/launch.yaml
+- runFlow:
+    file: _sub/login.yaml
+    env:
+      EMAIL: customer@mantapa.test
+- tapOn: 'Bookings'
+- tapOn: '.*MNT-SEED-F1.*'
+- scrollUntilVisible:
+    element: 'Cancel booking.*'
+- tapOn: 'Cancel booking.*'
+- assertVisible: "You'll get ₹11,475 back \\(50% of the ₹22,950 you paid\\)."
+- tapOn: 'name@bank'
+- inputText: 'priya@okaxis'
+- hideKeyboard
+- tapOn: 'Cancel booking'
+- extendedWaitUntil:
+    visible: 'Cancelled'
+    timeout: 30000
+- copyTextFrom:
+    text: 'MNT-.*'
+- evalScript: ${output.code = maestro.copiedText}
+# Manager marks the refund sent in cash.
+- runFlow:
+    file: _sub/switch_account.yaml
+    env:
+      EMAIL: manager@mantapa.test
+- runFlow: _sub/manager_mode.yaml
+- scrollUntilVisible:
+    element: 'Mark refund sent for ${output.code}'
+- assertVisible: '₹11,475 to Priya Shetty'
+- tapOn: 'Mark refund sent for ${output.code}'
+- tapOn: 'Cash at the hall'
+- tapOn: 'Mark cash refund paid'
+- extendedWaitUntil:
+    notVisible: 'Mark refund sent for ${output.code}'
+# Customer confirms.
+- runFlow:
+    file: _sub/switch_account.yaml
+    env:
+      EMAIL: customer@mantapa.test
+- tapOn: 'Bookings'
+- tapOn: 'Cancelled'
+- tapOn: '.*${output.code}.*'
+- scrollUntilVisible:
+    element: 'I received it'
+- tapOn: 'I received it'
+- extendedWaitUntil:
+    visible: '.*received.*'
+- assertNotVisible: 'I received it'

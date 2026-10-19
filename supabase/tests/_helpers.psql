@@ -1,0 +1,160 @@
+-- Shared pgTAP fixtures. Included with `\ir _helpers.psql` inside each test's transaction,
+-- so everything here is rolled back with the test. (.psql so pg_prove does not run it alone.)
+
+set client_min_messages = warning;
+create extension if not exists pgtap with schema extensions;
+create schema tests;
+grant usage on schema tests to anon, authenticated, service_role;
+
+-- New auth user (handle_new_user creates the profile). Confirmed email by default.
+create function tests.create_user(p_email text, p_name text default 'Test User', p_confirmed boolean default true)
+returns uuid language plpgsql as $$
+declare v_id uuid := gen_random_uuid();
+begin
+  insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+                          raw_user_meta_data, created_at, updated_at)
+  values ('00000000-0000-0000-0000-000000000000', v_id, 'authenticated', 'authenticated', p_email, '',
+          case when p_confirmed then now() end, jsonb_build_object('full_name', p_name), now(), now());
+  return v_id;
+end $$;
+
+-- Act as a signed-in user for the rest of the transaction (until `reset role`).
+create function tests.login(p_uid uuid, p_aal text default 'aal1') returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims',
+    json_build_object('sub', p_uid, 'role', 'authenticated', 'aal', p_aal)::text, true);
+  perform set_config('role', 'authenticated', true);
+end $$;
+
+-- Like tests.login, but as a session that signed in with a password p_ago ago (amr claim):
+-- what step-up checks (assert_step_up) look at.
+create function tests.login_fresh(p_uid uuid, p_aal text default 'aal1', p_ago interval default '0 seconds')
+returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims',
+    json_build_object('sub', p_uid, 'role', 'authenticated', 'aal', p_aal,
+                      'amr', json_build_array(json_build_object('method', 'password',
+                               'timestamp', floor(extract(epoch from now() - p_ago))::bigint)))::text, true);
+  perform set_config('role', 'authenticated', true);
+end $$;
+
+create function tests.as_anon() returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  perform set_config('role', 'anon', true);
+end $$;
+
+create function tests.as_service() returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', '{"role":"service_role"}', true);
+  perform set_config('role', 'service_role', true);
+end $$;
+
+-- Hall-local calendar day n days from today (Asia/Kolkata).
+create function tests.day(n int) returns date language sql stable as $$
+  select (now() at time zone 'Asia/Kolkata')::date + n
+$$;
+
+create function tests.ts(n int, t time) returns timestamptz language sql stable as $$
+  select (tests.day(n) + t) at time zone 'Asia/Kolkata'
+$$;
+
+-- Active, bookable hall with sessions Morning 08-14 (₹20,000), Evening 16-22 (₹25,000),
+-- Full day 08-22 (₹40,000) and Hourly 08-22 (₹1,000/h, min 2 h), all weekdays.
+-- Buffer 60 min, lead 24 h, max advance 365 days, advance 30 %, no extras/tax, hold 30 min,
+-- UPI set up (manager@okhdfc, QR at payment-qr/halls/{id}/qr.webp).
+create function tests.make_hall(p_manager uuid, p_approval boolean default false, p_status public.hall_status default 'active')
+returns uuid language plpgsql as $$
+declare v_id uuid := gen_random_uuid();
+begin
+  update public.profiles set is_manager = true where id = p_manager;
+  insert into public.halls (id, manager_id, status, name, city, address, contact_phone, max_guests,
+                            requires_approval, upi_id, upi_payee_name, upi_qr_path)
+  values (v_id, p_manager, p_status, 'Test Hall ' || left(gen_random_uuid()::text, 6), 'Udupi', 'Main Road',
+          '+919000000000', 300, p_approval, 'manager@okhdfc', 'Test Manager', 'halls/' || v_id || '/qr.webp');
+  insert into public.slot_rules (hall_id, kind, label, weekdays, start_time, end_time, price_paise,
+                                 price_per_hour_paise, min_hours, step_minutes) values
+    (v_id, 'session', 'Morning',  '{1,2,3,4,5,6,7}', '08:00', '14:00', 2000000, null, null, 60),
+    (v_id, 'session', 'Evening',  '{1,2,3,4,5,6,7}', '16:00', '22:00', 2500000, null, null, 60),
+    (v_id, 'session', 'Full day', '{1,2,3,4,5,6,7}', '08:00', '22:00', 4000000, null, null, 60),
+    (v_id, 'hourly',  'Hourly',   '{1,2,3,4,5,6,7}', '08:00', '22:00', null, 100000, 2, 60);
+  return v_id;
+end $$;
+
+create function tests.rule(p_hall uuid, p_label text) returns uuid language sql stable as $$
+  select id from public.slot_rules where hall_id = p_hall and label = p_label
+$$;
+
+-- create_booking for a session rule on day n, as p_uid. Leaves the role as p_uid.
+create function tests.book(p_uid uuid, p_hall uuid, p_label text, p_day int,
+                           p_key uuid default gen_random_uuid(), p_guests int default 100)
+returns public.bookings language plpgsql as $$
+declare
+  r public.slot_rules;
+  v public.bookings;
+begin
+  select * into r from public.slot_rules where hall_id = p_hall and label = p_label;
+  perform tests.login(p_uid);
+  v := public.create_booking(p_hall, r.id, tests.ts(p_day, r.start_time), tests.ts(p_day, r.end_time),
+                             'Wedding', p_guests, 'Test Customer', '+919812345678', null, p_key);
+  return v;
+end $$;
+
+-- Raw booking row (bypasses create_booking) for reviews/cancellation fixtures.
+create function tests.raw_booking(p_hall uuid, p_customer uuid, p_starts timestamptz, p_ends timestamptz,
+                                  p_status public.booking_status, p_advance int default 600000)
+returns uuid language plpgsql as $$
+declare v_id uuid;
+begin
+  insert into public.bookings (code, hall_id, customer_id, starts_at, ends_at, block_range, status,
+    expires_at, event_type, guest_count, contact_name, contact_phone, price_snapshot, total_paise,
+    advance_paise, balance_paise, policy_snapshot, idempotency_key)
+  select public.new_booking_code(), p_hall, p_customer, p_starts, p_ends, tstzrange(p_starts, p_ends + interval '1 hour'),
+         p_status, case when p_status in ('held','pending_approval','awaiting_payment') then now() + interval '10 minutes' end,
+         'Wedding', 100, 'Test Customer', '+919812345678', '{}', p_advance * 2, p_advance, p_advance,
+         h.cancellation_tiers, gen_random_uuid()
+    from public.halls h where h.id = p_hall
+  returning id into v_id;
+  return v_id;
+end $$;
+
+-- A random, unused 12-digit UTR.
+create function tests.utr() returns text language sql volatile as $$
+  select lpad((floor(random() * 1e12))::bigint::text, 12, '0')
+$$;
+
+-- Pretends p_uid uploaded a screenshot for booking p_booking (a storage.objects row); returns its path.
+create function tests.upload_proof(p_booking uuid, p_uid uuid) returns text language plpgsql as $$
+declare v_path text := 'bookings/' || p_booking || '/' || gen_random_uuid() || '.webp';
+begin
+  insert into storage.objects (bucket_id, name, owner_id) values ('payment-proofs', v_path, p_uid::text);
+  return v_path;
+end $$;
+
+-- As the booking's customer: upload a screenshot and submit_payment_proof. Returns the payment id.
+-- Leaves the role as the customer.
+create function tests.submit(p_booking uuid, p_utr text default null) returns uuid language plpgsql as $$
+declare
+  v_uid uuid := (select customer_id from public.bookings where id = p_booking);
+  v_path text;
+begin
+  perform set_config('role', 'postgres', true);
+  v_path := tests.upload_proof(p_booking, v_uid);
+  perform tests.login(v_uid);
+  return (public.submit_payment_proof(p_booking, coalesce(p_utr, tests.utr()), v_path)->>'payment_id')::uuid;
+end $$;
+
+-- Raw confirmed advance payment (bypasses the RPCs) for fixtures.
+create function tests.add_payment(p_booking uuid, p_status public.payment_status default 'confirmed')
+returns uuid language sql as $$
+  insert into public.payments (booking_id, source, method, amount_paise, utr, screenshot_path, status,
+                               submitted_by, review_due_at, reviewed_at, reject_reason)
+  select b.id, 'customer', 'upi', b.advance_paise, tests.utr(), 'bookings/' || b.id || '/x.webp', p_status,
+         b.customer_id, now() + interval '24 hours',
+         case when p_status <> 'submitted' then now() end,
+         case when p_status = 'rejected' then 'test' end
+    from public.bookings b where b.id = p_booking
+  returning id
+$$;
+
+grant execute on all functions in schema tests to anon, authenticated, service_role;

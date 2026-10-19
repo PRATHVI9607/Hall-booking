@@ -1,0 +1,18 @@
+# Guest browses: Explore list -> guests filter -> hall details -> review disclosure line visible.
+appId: com.mantapa.app
+---
+- runFlow: _sub/launch.yaml
+- tapOn: 'Browse halls first'
+- assertVisible: 'Find a hall'
+- assertVisible: 'Sri Krishna Convention Hall.*'
+- tapOn: 'Guests'
+- tapOn: '1000+ guests'
+- tapOn: 'Show halls'
+- assertVisible: 'Malleshwaram Kalyana Mantapa.*'
+- assertNotVisible: 'Sri Krishna Convention Hall.*'
+- assertNotVisible: 'Indiranagar Rooftop Studio.*'
+- tapOn: 'Malleshwaram Kalyana Mantapa.*'
+- assertVisible: 'Malleshwaram Kalyana Mantapa'
+- scrollUntilVisible:
+    element: 'Public reviews show 4- and 5-star ratings; lower ratings are shared privately with management.'
+- assertVisible: 'Public reviews show 4- and 5-star ratings; lower ratings are shared privately with management.'

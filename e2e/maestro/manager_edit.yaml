@@ -1,0 +1,38 @@
+# Manager changes the Morning price; the customer's hall page shows it. Manager blocks a date; customers
+# can no longer pick it.
+appId: com.mantapa.app
+---
+- runFlow: _sub/launch.yaml
+- runFlow:
+    file: _sub/login.yaml
+    env:
+      EMAIL: manager@mantapa.test
+- runFlow: _sub/manager_mode.yaml
+- tapOn: 'Halls'
+- tapOn: 'Sri Krishna Convention Hall.*'
+- tapOn: 'Slots & pricing.*'
+- tapOn:
+    id: 'input-rules.0.price'
+- eraseText: 10
+- inputText: '47000'
+- hideKeyboard
+- tapOn: 'Save changes'
+- pressKey: back
+- tapOn: 'Today'
+- tapOn: 'Block a date'
+- tapOn: 'Sri Krishna Convention Hall'
+- tapOn:
+    text: '[A-Z][a-z]{2}, \d+ [A-Z][a-z]{2}'
+    index: 2 # today + 2 days
+- tapOn: 'Reason'
+- inputText: 'E2E maintenance'
+- hideKeyboard
+- tapOn: 'Block this date'
+- extendedWaitUntil:
+    notVisible: 'Block this date'
+- runFlow: _sub/manager_exit.yaml
+- tapOn: 'Sri Krishna Convention Hall.*'
+- assertVisible: 'Morning'
+- assertVisible: '₹47,000'
+- tapOn: 'Check dates'
+- assertVisible: '.*, Closed'

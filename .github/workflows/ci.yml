@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: Lint, typecheck, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      # The APK may carry only the Supabase URL and anon key (docs/security.md): no service-role
+      # JWT, no Edge Function secret names.
+      - name: Bundle carries no secrets
+        working-directory: apps/mobile
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: https://ci.supabase.co
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiJ9.ci
+        run: |
+          npx expo export --platform android --output-dir /tmp/export
+          strings /tmp/export/_expo/static/js/android/*.hbc > /tmp/bundle.txt
+          if grep -nE 'SUPABASE_SERVICE_ROLE_KEY|DB_WEBHOOK_SECRET|EXPO_ACCESS_TOKEN|SENTRY_AUTH_TOKEN|BEGIN (RSA |EC )?PRIVATE KEY|super-secret-jwt' /tmp/bundle.txt; then exit 1; fi
+          for t in $(grep -oE 'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{2,}' /tmp/bundle.txt | cut -d. -f2 | sort -u); do
+            if echo "$t==" | tr '_-' '/+' | base64 -d 2>/dev/null | grep -q service_role; then echo "service-role JWT in bundle"; exit 1; fi
+          done
+
+  database:
+    name: Database (pgTAP + lint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase start
+      - run: supabase db reset
+      - run: supabase test db
+      - run: supabase db lint --level warning --fail-on error
+      - run: supabase db advisors --local --type security --fail-on warn
+
+  functions:
+    name: Edge Functions (Deno)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      # --config keeps Deno from adopting (and rewriting) the root package.json.
+      - run: deno lint --config supabase/functions/deno.json supabase/functions
+      - run: deno fmt --check --config supabase/functions/deno.json supabase/functions
+      - run: deno check --config supabase/functions/deno.json supabase/functions/*/index.ts supabase/functions/_tests/*.ts
+      # Integration tests run handlers in-process against the local stack (Expo push faked);
+      # served.test.ts goes through the real Edge Runtime.
+      - run: supabase start
+      - run: supabase db reset
+      - run: supabase functions serve --env-file supabase/functions/_tests/test.env > /tmp/functions.log 2>&1 &
+      - run: |
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:54321/functions/v1/health && break; sleep 2; done
+      - run: deno test --config supabase/functions/deno.json --allow-all supabase/functions
+      # Real attacks against PostgREST, RPCs, Storage, Realtime, Auth and the served functions
+      # (docs/security.md); exits non-zero if any succeeds. Then the double-booking race.
+      - run: deno check --config scripts/deno.json scripts/security-attack.ts scripts/concurrency-test.ts scripts/seed-photos.ts
+      - run: deno run -A scripts/security-attack.ts
+        env:
+          SECURITY_REQUIRE_FUNCTIONS: '1'
+      - run: deno run -A scripts/concurrency-test.ts
+      - if: failure()
+        run: cat /tmp/functions.log

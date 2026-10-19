@@ -1,0 +1,14 @@
+# Usage: runFlow with env EMAIL, from the guest Profile tab.
+appId: com.mantapa.app
+---
+- tapOn: 'Sign in'
+- tapOn:
+    id: 'input-email'
+- inputText: ${EMAIL}
+- tapOn:
+    id: 'input-password'
+- inputText: 'Password123!'
+- hideKeyboard
+- tapOn: 'Sign in'
+- extendedWaitUntil:
+    visible: 'Explore'

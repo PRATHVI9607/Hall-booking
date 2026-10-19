@@ -1,0 +1,20 @@
+# Signs out from any customer tab; ends on the guest Profile tab ("Sign in" visible).
+appId: com.mantapa.app
+---
+# Back out of any stacked screen to the tab bar.
+- repeat:
+    while:
+      notVisible: 'Profile'
+    commands:
+      - pressKey: back
+- tapOn: 'Profile'
+- scrollUntilVisible:
+    element: 'Sign out'
+- tapOn: 'Sign out'
+- runFlow:
+    when:
+      visible: 'Sign out'
+    commands:
+      - tapOn: 'Sign out'
+- extendedWaitUntil:
+    visible: 'Sign in'

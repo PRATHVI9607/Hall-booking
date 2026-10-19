@@ -1,0 +1,12 @@
+# Manager mode: confirm the payment of booking ${output.code} on the Requests tab.
+appId: com.mantapa.app
+---
+- tapOn: 'Requests'
+- scrollUntilVisible:
+    element: 'Confirm payment for ${output.code}'
+- tapOn: 'Confirm payment for ${output.code}'
+- assertVisible: 'Is the money in your account?'
+- tapOn:
+    id: 'android:id/button1' # CONFIRM PAYMENT in the alert
+- extendedWaitUntil:
+    notVisible: 'Confirm payment for ${output.code}'

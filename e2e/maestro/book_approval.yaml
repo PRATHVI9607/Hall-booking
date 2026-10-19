@@ -1,0 +1,71 @@
+# Approval hall: customer requests, manager accepts, customer pays by UPI, manager confirms.
+appId: com.mantapa.app
+---
+- runFlow: _sub/launch.yaml
+- runFlow:
+    file: _sub/login.yaml
+    env:
+      EMAIL: customer@mantapa.test
+- scrollUntilVisible:
+    element: 'Kadri Hills Community Hall.*'
+- tapOn: 'Kadri Hills Community Hall.*'
+- tapOn: 'Check dates'
+- tapOn: '.*Available, 3 of 3 free'
+- tapOn: 'Evening.*'
+- tapOn: 'Continue'
+- tapOn: 'Wedding'
+- tapOn: 'Continue'
+- scrollUntilVisible:
+    element: "I've read the cancellation and refund policy"
+- tapOn: "I've read the cancellation and refund policy"
+- tapOn: 'Send request'
+- extendedWaitUntil:
+    visible: 'Awaiting approval'
+    timeout: 30000
+- copyTextFrom:
+    text: 'MNT-.*'
+- evalScript: ${output.code = maestro.copiedText}
+- pressKey: back
+# Manager accepts.
+- runFlow:
+    file: _sub/switch_account.yaml
+    env:
+      EMAIL: manager@mantapa.test
+- runFlow: _sub/manager_mode.yaml
+- tapOn: 'Requests'
+- scrollUntilVisible:
+    element: 'Accept request ${output.code}'
+- tapOn: 'Accept request ${output.code}'
+- extendedWaitUntil:
+    notVisible: 'Accept request ${output.code}'
+# Customer pays the advance.
+- runFlow: _sub/manager_exit.yaml
+- runFlow:
+    file: _sub/switch_account.yaml
+    env:
+      EMAIL: customer@mantapa.test
+- tapOn: 'Bookings'
+- tapOn: 'Pending'
+- tapOn: 'Kadri Hills Community Hall.*'
+- scrollUntilVisible:
+    element: 'Pay ₹.* advance.*'
+- tapOn: 'Pay ₹.* advance.*'
+- extendedWaitUntil:
+    visible: 'Pay by UPI'
+- assertVisible: 'Pay ₹8,700 via UPI'
+- runFlow: _sub/pay_utr.yaml
+# Manager confirms.
+- runFlow:
+    file: _sub/switch_account.yaml
+    env:
+      EMAIL: manager@mantapa.test
+- runFlow: _sub/manager_mode.yaml
+- runFlow: _sub/manager_confirm.yaml
+- runFlow: _sub/manager_exit.yaml
+- runFlow:
+    file: _sub/switch_account.yaml
+    env:
+      EMAIL: customer@mantapa.test
+- tapOn: 'Bookings'
+- assertVisible: 'Confirmed'
+- assertVisible: '${output.code}.*'

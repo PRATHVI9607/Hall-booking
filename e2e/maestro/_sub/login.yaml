@@ -1,0 +1,12 @@
+# Usage: runFlow with env EMAIL. Starts from the welcome screen.
+appId: com.mantapa.app
+---
+- tapOn: 'Sign in'
+- tapOn:
+    id: 'input-email'
+- inputText: ${EMAIL}
+- tapOn:
+    id: 'input-password'
+- inputText: 'Password123!'
+- hideKeyboard
+- tapOn: 'Sign in'

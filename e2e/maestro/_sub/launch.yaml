@@ -1,0 +1,23 @@
+# Fresh app start against the Metro dev server (debug build, `adb reverse tcp:8081 tcp:8081`).
+appId: com.mantapa.app
+---
+- clearState
+- stopApp
+- openLink: exp+mantapa://expo-development-client/?url=http%3A%2F%2F10.0.2.2%3A8081
+- extendedWaitUntil:
+    visible: 'Continue|Browse halls first|Update Mantapa to continue'
+    timeout: 120000
+# First launch after clearState shows the dev-client intro sheet.
+- runFlow:
+    when:
+      visible: 'Continue'
+    commands:
+      - tapOn: 'Continue'
+      # The floating Tools button covers the top-right header actions; turn it off.
+      - scrollUntilVisible:
+          element: 'Tools button'
+      - tapOn: 'Tools button'
+      - pressKey: back # closes the dev menu that Continue opens
+- extendedWaitUntil:
+    visible: 'Browse halls first|Update Mantapa to continue'
+    timeout: 120000

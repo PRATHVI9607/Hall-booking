@@ -1,0 +1,11 @@
+# Manager mode -> customer tabs (so Profile / Sign out are reachable).
+appId: com.mantapa.app
+---
+- tapOn: 'Today'
+- extendedWaitUntil:
+    visible: 'Switch to customer mode'
+    timeout: 30000
+- tapOn: 'Switch to customer mode'
+- extendedWaitUntil:
+    visible: 'Explore'
+    timeout: 30000

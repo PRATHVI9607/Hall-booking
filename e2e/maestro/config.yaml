@@ -1,0 +1,4 @@
+# Maestro workspace config. Run from the repo root: maestro test e2e/maestro
+# `_sub/` holds shared sub-flows (run via runFlow, not as tests).
+flows:
+  - '*.yaml'

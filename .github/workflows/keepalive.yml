@@ -1,0 +1,31 @@
+name: Keep alive
+
+# Free-tier Supabase projects pause after 7 idle days: ping `health` every 2 days (PRD §20).
+on:
+  schedule:
+    - cron: '17 6 */2 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_STAGING_URL: ${{ secrets.SUPABASE_STAGING_URL }}
+      SUPABASE_PROD_URL: ${{ secrets.SUPABASE_PROD_URL }}
+    steps:
+      - name: GET health on staging and prod
+        run: |
+          fail=0 checked=0
+          for name in STAGING PROD; do
+            var="SUPABASE_${name}_URL"; base="${!var}"
+            if [ -z "$base" ]; then echo "$name: secret not set, skipped"; continue; fi
+            checked=$((checked + 1))
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 --retry 2 --retry-all-errors "${base%/}/functions/v1/health" || true)
+            echo "$name: HTTP $code"
+            [ "$code" = 200 ] || fail=1
+          done
+          [ "$checked" -gt 0 ] || { echo "::warning::no project URL secrets set, nothing pinged"; }
+          exit "$fail"

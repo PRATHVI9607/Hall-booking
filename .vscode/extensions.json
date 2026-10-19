@@ -1,0 +1,18 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "expo.vscode-expo-tools",
+    "msjsdiag.vscode-react-native",
+    "denoland.vscode-deno",
+    "ms-ossdata.vscode-pgsql",
+    "supabase.vscode-supabase-extension",
+    "eamodio.gitlens",
+    "usernamehw.errorlens",
+    "yoavbls.pretty-ts-errors",
+    "mikestead.dotenv",
+    "redhat.vscode-yaml",
+    "anthropic.claude-code"
+  ]
+}
