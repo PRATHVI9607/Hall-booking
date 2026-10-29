@@ -1,6 +1,6 @@
-# Mantapa security
+# Eventora security
 
-How Mantapa is attacked, what stops each attack, how to prove it still does, and what code
+How Eventora is attacked, what stops each attack, how to prove it still does, and what code
 cannot fix. Source of truth for rules: PRD §3, §6, §10, §14. Everything here is enforced in
 Postgres, Storage policies or Edge Functions; the app only hides things.
 
@@ -115,8 +115,11 @@ secrets, Edge Function secret handling and CORS (no cookies, bearer tokens only)
   by the project owner; they are unreachable because those schemas are not exposed (tested).
 - **Push token rebinding**: `register_push_token` moves a token to the caller (device hand-over).
   Someone who learns another device's Expo token could stop that device's pushes (not read them).
-- **Google sign-in** uses `skip_nonce_check` (native Google sign-in has no nonce); an ID token is
-  replayable within its short lifetime.
+- **Google sign-in** (hosted staging and prod): `external_google_skip_nonce_check` stays **off**.
+  Android native sign-in sends no nonce and the ID token has no nonce claim, which Auth accepts
+  (it only rejects a nonce present on one side). An ID token is replayable within its short
+  lifetime. If iOS is added (Google puts a nonce in iOS tokens) the app must send a nonce, or this
+  flag must be turned on and this trade-off accepted. Local `supabase/config.toml` still skips it.
 - **Password change with a stolen session**: with `secure_password_change`, Supabase Auth still
   allows `updateUser({ password })` without a nonce when the session was created in the last
   24 hours (GoTrue rule, not configurable). The app always asks for the current password, but a
@@ -127,8 +130,9 @@ secrets, Edge Function secret handling and CORS (no cookies, bearer tokens only)
 
 Auth
 
-- [ ] Email confirmations on; anonymous and phone sign-ups off; Site URL and redirect allow-list
-      limited to `mantapa://**`.
+- [ ] Email confirmations on; anonymous and phone sign-ups off; Site URL is the legal site
+      `https://prathvi9607.github.io/event-ease-site` (set on staging and prod 2026-10-22; must be `https://`) and the
+      redirect allow-list is limited to `mantapa://**`, `exp+mantapa://**` (see supabase/README.md, TOTP QR issuer).
 - [ ] Leaked-password protection on (Auth > Providers > Email, Pro plan); consider a 10+ character
       minimum. OTP/link expiry ≤ 1 h. Email resend interval ≥ 60 s.
 - [ ] Custom SMTP (the built-in sender is rate-limited) with SPF/DKIM/DMARC on the sending domain.

@@ -23,7 +23,7 @@ select is((select status::text from public.bookings where id = :'b1'), 'held', '
 select is((select expires_at from public.bookings where id = :'b1'), now() + interval '30 minutes', 'hold expires after hold_minutes (30 min to pay by UPI)');
 select is((select upper(block_range) - ends_at from public.bookings where id = :'b1'), interval '60 minutes', 'block range includes the buffer');
 select is((select count(*)::int from public.booking_events where booking_id = :'b1' and to_status = 'held'), 1, 'creation writes a booking event');
-select ok((select code ~ '^MNT-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{2}$' from public.bookings where id = :'b1'), 'human booking code format');
+select ok((select code ~ '^EVE-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{2}$' from public.bookings where id = :'b1'), 'human booking code format');
 
 -- ------------------------------------------------------------- overlaps
 select throws_ok($$select tests.book('$$ || :'c2' || $$', '$$ || :'h' || $$', 'Full day', 30)$$,

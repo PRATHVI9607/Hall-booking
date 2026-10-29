@@ -8,6 +8,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 
+import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -69,6 +70,9 @@ export default function SignUp() {
   return (
     <Screen scroll edges={['top', 'bottom']} className="pb-section">
       <TopBar />
+      <View className="pt-2">
+        <Logo size={160} />
+      </View>
       <AuthHeader title={t('auth.signUpTitle')} body={t('auth.signUpBody')} />
       <View className="gap-4">
         <FormError message={error} />

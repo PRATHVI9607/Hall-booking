@@ -8,7 +8,7 @@ import { Text } from '@/components/ui/text';
 import { TopBar } from '@/components/ui/top-bar';
 
 // TODO(user): confirm the grievance officer's name and email (PRD §14.2, DPDP Act).
-export const GRIEVANCE_EMAIL = 'grievance@mantapa.app';
+export const GRIEVANCE_EMAIL = 'mantapa.app@gmail.com';
 
 export default function Help() {
   const { t } = useTranslation();
@@ -35,7 +35,7 @@ export default function Help() {
             label={t('help.email')}
             onPress={() =>
               void Linking.openURL(
-                `mailto:${GRIEVANCE_EMAIL}?subject=${encodeURIComponent('Mantapa')}`,
+                `mailto:${GRIEVANCE_EMAIL}?subject=${encodeURIComponent('Eventora')}`,
               )
             }
           />

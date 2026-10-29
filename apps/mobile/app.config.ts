@@ -10,10 +10,11 @@ const googleServicesFile = existsSync('./google-services.json')
   : undefined;
 
 const config: ExpoConfig = {
-  name: 'Mantapa',
-  slug: 'mantapa',
+  name: 'Eventora',
+  slug: 'event-ease',
   scheme: 'mantapa',
   version: '0.1.0',
+  owner: 'mantapa',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   userInterfaceStyle: 'automatic',
@@ -24,14 +25,14 @@ const config: ExpoConfig = {
   android: {
     package: 'com.mantapa.app',
     allowBackup: false,
-    // Pulled in by expo-image-picker (video) and the dev client; Mantapa needs neither.
+    // Pulled in by expo-image-picker (video) and the dev client; Eventora needs neither.
     blockedPermissions: [
       'android.permission.RECORD_AUDIO',
       'android.permission.SYSTEM_ALERT_WINDOW',
     ],
     googleServicesFile,
     adaptiveIcon: {
-      backgroundColor: '#2E6A55',
+      backgroundColor: '#FFFFFF',
       foregroundImage: './assets/images/android-icon-foreground.png',
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
@@ -45,13 +46,13 @@ const config: ExpoConfig = {
     'expo-router',
     'expo-dev-client',
     'expo-secure-store',
-    ['expo-notifications', { color: '#2E6A55' }],
+    ['expo-notifications', { color: '#3238C8' }],
     // Foreground only, asked on tap: pin a hall, or sort halls by distance (never stored).
     [
       'expo-location',
       {
         locationWhenInUsePermission:
-          'Mantapa uses your location only when you ask: to pin your hall or sort halls by distance.',
+          'Eventora uses your location only when you ask: to pin your hall or sort halls by distance.',
         isAndroidBackgroundLocationEnabled: false,
         isAndroidForegroundServiceEnabled: false,
       },
@@ -61,10 +62,10 @@ const config: ExpoConfig = {
     [
       'expo-splash-screen',
       {
-        backgroundColor: '#F4F6F5',
+        backgroundColor: '#F6F7FD',
         image: './assets/images/splash-icon.png',
         imageWidth: 120,
-        dark: { backgroundColor: '#0E1412' },
+        dark: { backgroundColor: '#0B1030', image: './assets/images/splash-icon-dark.png' },
       },
     ],
     [
@@ -101,6 +102,7 @@ const config: ExpoConfig = {
     ],
     './plugins/with-abi-splits',
   ],
+  extra: { eas: { projectId: '5c871e79-ef1a-4390-bbf8-fb218e581d37' } },
   experiments: {
     typedRoutes: true,
     reactCompiler: true,

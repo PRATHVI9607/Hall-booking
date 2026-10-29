@@ -2,35 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
-/* "Monsoon Calm" colors as RGB channels (PRD §13.1). Mirrored in src/theme/tokens.ts. */
+/* Eventora brand colors as RGB channels (PRD §13.1). Mirrored in src/theme/tokens.ts. */
 :root {
-  --color-bg: 244 246 245;
+  --color-bg: 246 247 253;
   --color-surface: 255 255 255;
-  --color-surface-2: 234 239 236;
-  --color-ink: 21 32 28;
-  --color-ink-muted: 92 105 100;
-  --color-line: 220 227 223;
-  --color-accent: 46 106 85;
+  --color-surface-2: 236 239 250;
+  --color-ink: 10 22 80;
+  --color-ink-muted: 81 89 133;
+  --color-line: 221 225 242;
+  --color-accent: 50 56 200;
   --color-accent-ink: 255 255 255;
-  --color-info: 88 107 158;
-  --color-warn: 151 96 16;
-  --color-danger: 179 65 47;
-  --color-booked: 154 166 161;
+  --color-highlight: 245 138 11;
+  --color-info: 11 110 134;
+  --color-warn: 143 87 0;
+  --color-danger: 179 38 30;
+  --color-booked: 154 160 188;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: 14 20 18;
-    --color-surface: 22 29 26;
-    --color-surface-2: 30 39 35;
-    --color-ink: 231 238 234;
-    --color-ink-muted: 154 168 162;
-    --color-line: 38 48 44;
-    --color-accent: 124 196 164;
-    --color-accent-ink: 14 20 18;
-    --color-info: 157 176 224;
-    --color-warn: 227 180 106;
-    --color-danger: 240 139 120;
-    --color-booked: 74 86 81;
+    --color-bg: 11 16 48;
+    --color-surface: 19 26 64;
+    --color-surface-2: 27 35 80;
+    --color-ink: 232 235 250;
+    --color-ink-muted: 163 170 208;
+    --color-line: 41 50 106;
+    --color-accent: 151 163 255;
+    --color-accent-ink: 11 16 48;
+    --color-highlight: 255 160 64;
+    --color-info: 111 211 230;
+    --color-warn: 240 188 98;
+    --color-danger: 255 144 134;
+    --color-booked: 70 80 127;
   }
 }

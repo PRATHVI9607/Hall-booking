@@ -21,7 +21,7 @@ export async function startTotpEnroll() {
     }
   }
   const { data } = check(
-    await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: `Mantapa ${Date.now()}` }),
+    await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: `Eventora ${Date.now()}` }),
   );
   if (!data) throw new Error('UNKNOWN');
   return {

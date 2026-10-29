@@ -1,4 +1,4 @@
-# Mantapa
+# Eventora
 
 Mobile-first app to find and book community halls (the advance is paid by UPI straight to the
 hall manager), and for hall managers to run their
@@ -179,3 +179,5 @@ encrypted backups of the database and the private Storage buckets (`backup.yml`)
 
 Releases are APKs on GitHub Releases. Enable "Install unknown apps" for your browser; Play
 Protect may warn for sideloaded apps, which is expected until the Play Store release.
+
+Legal site (Privacy/Terms): https://prathvi9607.github.io/event-ease-site/ (repo PRATHVI9607/event-ease-site; regenerate with `./build.sh ../HALL` there).

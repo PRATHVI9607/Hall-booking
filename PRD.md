@@ -1,4 +1,4 @@
-# PRD — Community Hall Booking & Management (codename **Mantapa**)
+# PRD — Community Hall Booking & Management (codename **Eventora**, formerly Event Ease)
 
 > Mobile-first, production-grade hall booking marketplace for India.
 > Stack: **Expo (React Native, TypeScript) · Supabase (Postgres + Auth + Edge Functions + Storage) · UPI paid directly to the hall**.
@@ -9,8 +9,10 @@
 
 ## Decision log
 
-- **2026-10-18 — Razorpay replaced by direct UPI payments to the hall manager.** The customer pays only the advance by UPI to the manager's own UPI ID (deep link or QR), then submits the 12-digit UTR and a screenshot; the manager matches the UTR in their bank app and confirms or rejects. The balance is always paid at the hall. Why: a payment gateway needs business KYC, Route activation and webhooks before a single real booking, charges fees on every payment and refund, and makes the platform hold other people's money. Direct UPI costs nothing, works with every Indian bank app today and keeps Mantapa out of the money flow (no commission in v1). Trade-off: confirmation depends on the manager checking their bank app (screenshots can be faked), so the database enforces unique UTRs, windows, reminders, admin escalation and disputes instead of signature checks. Earlier PRD text that described Razorpay checkout, webhooks, Route payouts and reconciliation is superseded by §6.
+- **2026-10-18 — Razorpay replaced by direct UPI payments to the hall manager.** The customer pays only the advance by UPI to the manager's own UPI ID (deep link or QR), then submits the 12-digit UTR and a screenshot; the manager matches the UTR in their bank app and confirms or rejects. The balance is always paid at the hall. Why: a payment gateway needs business KYC, Route activation and webhooks before a single real booking, charges fees on every payment and refund, and makes the platform hold other people's money. Direct UPI costs nothing, works with every Indian bank app today and keeps Eventora out of the money flow (no commission in v1). Trade-off: confirmation depends on the manager checking their bank app (screenshots can be faked), so the database enforces unique UTRs, windows, reminders, admin escalation and disputes instead of signature checks. Earlier PRD text that described Razorpay checkout, webhooks, Route payouts and reconciliation is superseded by §6.
 - **2026-10-19 — Refunds may also be paid in cash at the hall.** The manager marks a refund sent by UPI (with the 12-digit refund UTR) or in cash (no UTR). Either way the customer still confirms "received" or "not received"; "not received" opens a dispute for admins, exactly as for UPI. Why: many refunds are settled at the counter. Security hardening (docs/security.md) landed the same day.
+- **2026-10-22 — Renamed Mantapa → Event Ease.** User-visible name, copy, legal docs and release titles changed. Internal identifiers kept: Android package `com.mantapa.app`, URL scheme `mantapa://`, npm workspace names `@mantapa/*`, MMKV id, Supabase project refs. New booking codes use the `EVE-` prefix (migration `20261022000001`); existing `MNT-` codes stay valid.
+- **2026-10-29 — Renamed Event Ease → Eventora.** User-visible name, copy, legal docs, notifications (migration `20261029000001`) and release APK names (`eventora-$TAG-*.apk`) changed. Kept: Expo slug `event-ease` (linked to the EAS project; changing it breaks push), package `com.mantapa.app`, scheme `mantapa://`, `@mantapa/*`, `EVE-` booking prefix. Supabase projects renamed to eventora-staging / eventora-prod.
 
 ---
 
@@ -29,7 +31,7 @@
 10. Database schema, RLS, functions, cron
 11. Edge Functions (API contracts)
 12. Mobile app architecture and performance budget
-13. Design system ("Monsoon Calm")
+13. Design system (Eventora brand)
 14. Security, privacy, compliance
 15. Environment setup: downloads, accounts, VS Code, env vars
 16. Repository structure and conventions
@@ -59,7 +61,7 @@
 | Marketplace | Open: anyone can list a hall; admin verifies before it goes public | From questionnaire |
 | Admin | Inside the same app (extra tab when `is_admin`) | One codebase |
 | v1 extras | Push notifications (Expo push via FCM), offline read cache, dark mode | From questionnaire |
-| Design | Calm, professional, quiet: "Monsoon Calm" system (section 13) | From questionnaire |
+| Design | Calm, professional, quiet: Eventora brand system, colours from the logo (section 13) | From questionnaire |
 | Language | English v1, i18n plumbing ready (Kannada next) | Cheap to add later if prepared now |
 
 ---
@@ -102,7 +104,7 @@ A mobile app where customers discover halls, compare facilities and full prices,
 | F3 | Price computed in the app | Tampered price, stale price | `compute_quote()` in SQL; booking stores an immutable `price_snapshot` |
 | F4 | Holds never expire if app is killed | Calendar blocked forever | `expires_at` on holds, lazy expiry inside the booking RPC + pg_cron sweep every minute |
 | F5 | Customer pays but the hold expires while the manager is still checking | Paid, no hall | Once the proof is submitted the booking is `payment_submitted`: it blocks the slot and never expires; reminders at 12 h, admin alert at 24 h |
-| F6 | Platform collects all money | Platform holds other people's money; payouts; compliance risk | **Direct UPI**: the customer pays the manager's own UPI ID; Mantapa records proofs only |
+| F6 | Platform collects all money | Platform holds other people's money; payouts; compliance risk | **Direct UPI**: the customer pays the manager's own UPI ID; Eventora records proofs only |
 | F7 | Approval mode with "pay first, then manager approves" | Rejections need refunds | Approval mode is **request → approve → pay** with a payment window |
 | F8 | Public reviews via a filtered table | One wrong RLS rule leaks private 1–3★ comments | Reviews table has **no public SELECT**; public data only via a `security definer` RPC returning approved 4–5★ rows with first name only |
 | F9 | Hiding 1–3★ reviews silently | Misleading to customers; possible consumer-protection exposure | Spec rule kept, plus **mandatory** disclosure line on hall page and on the review form; rating labelled "Public rating (4–5★ reviews)" with count |
@@ -302,7 +304,7 @@ All money is **integer paise**. Tax % is configurable per hall (default 0; manag
 ## 6. Payments (direct UPI)
 
 ### 6.1 Principles (enforced)
-- **Mantapa never holds money.** The customer pays the **advance** by UPI straight to the hall manager's UPI ID (VPA). The **balance** is always paid at the hall; the manager taps "Mark balance received". No payment gateway, no platform commission in v1 (the app is free).
+- **Eventora never holds money.** The customer pays the **advance** by UPI straight to the hall manager's UPI ID (VPA). The **balance** is always paid at the hall; the manager taps "Mark balance received". No payment gateway, no platform commission in v1 (the app is free).
 - The app only records proofs and decisions. A booking is confirmed only when the **hall manager confirms** the payment in the database (`confirm_payment`) after finding the UTR and amount in their own bank app. Screenshots can be faked: every confirm screen says so.
 - Stored per payment: amount (from the booking's price snapshot, never from the client), the 12-digit **UTR** (unique forever, normalised: spaces removed), a screenshot in private storage, status, who decided and when. No bank or card data, ever.
 - Every rule lives in SQL RPCs, constraints and storage policies; the customer cannot set a status, an amount or a UTR on anything but their own payable booking.
@@ -422,7 +424,7 @@ Pipeline: SQL functions insert into `notifications` → Database Webhook (pg_net
         │                               │                           │
    Customer's UPI app ──UPI──▶     Expo Push → FCM            GitHub (Actions: CI,
    manager's bank account                                      APK build, Releases,
-   (outside Mantapa)                                           keep-alive, backups)
+   (outside Eventora)                                           keep-alive, backups)
 ```
 
 Design rules:
@@ -542,7 +544,7 @@ create table public.hall_blocks (
 
 create table public.bookings (
   id uuid primary key default gen_random_uuid(),
-  code text unique not null,                    -- human booking ID e.g. MNT-7KQ2-9F
+  code text unique not null,                    -- human booking ID e.g. EVE-7KQ2-9F
   hall_id uuid not null references public.halls,
   customer_id uuid not null references public.profiles(id),
   slot_rule_id uuid references public.slot_rules,
@@ -887,25 +889,26 @@ Measure with: Android Studio profiler, `adb shell am start -W` for start time, R
 
 ---
 
-## 13. Design system — "Monsoon Calm"
+## 13. Design system — Eventora brand
 
-Direction: quiet, professional, unhurried — like coastal Karnataka after rain: misty off-white, deep areca-leaf green, slate. Calm comes from space, few colors, and gentle motion. One bold element only: the availability calendar.
+Direction: quiet, professional, unhurried, with colours sampled from the Eventora logo: lavender-white ground, navy ink, royal-indigo accent, orange only as a small highlight. Calm comes from space, few colors, and gentle motion. One bold element only: the availability calendar. The blue-to-violet gradient appears only in the logo, never on buttons.
 
 ### 13.1 Color tokens
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `bg` | `#F4F6F5` (mist) | `#0E1412` | App background |
-| `surface` | `#FFFFFF` | `#161D1A` | Cards, sheets |
-| `surface-2` | `#EAEFEC` | `#1E2723` | Inputs, chips |
-| `ink` | `#15201C` | `#E7EEEA` | Primary text |
-| `ink-muted` | `#5C6964` | `#9AA8A2` | Secondary text |
-| `line` | `#DCE3DF` | `#26302C` | Hairlines, borders |
-| `accent` | `#2E6A55` (areca green) | `#7CC4A4` | Primary buttons, selection |
-| `accent-ink` | `#FFFFFF` | `#0E1412` | Text on accent |
-| `info` (pending) | `#5B6FA3` (monsoon indigo) | `#9DB0E0` | Pending approval |
-| `warn` (held) | `#A86B12` | `#E3B46A` | Temporarily held, balance due |
-| `danger` | `#B3412F` | `#F08B78` | Errors, cancel |
-| `booked` | `#9AA6A1` | `#4A5651` | Booked slots (desaturated) |
+| `bg` | `#F6F7FD` | `#0B1030` | App background |
+| `surface` | `#FFFFFF` | `#131A40` | Cards, sheets |
+| `surface-2` | `#ECEFFA` | `#1B2350` | Inputs, chips |
+| `ink` | `#0A1650` (logo navy) | `#E8EBFA` | Primary text |
+| `ink-muted` | `#515985` | `#A3AAD0` | Secondary text |
+| `line` | `#DDE1F2` | `#29326A` | Hairlines, borders |
+| `accent` | `#3238C8` (royal indigo) | `#97A3FF` | Primary buttons, selection |
+| `accent-ink` | `#FFFFFF` | `#0B1030` | Text on accent |
+| `highlight` | `#F58A0B` (logo orange) | `#FFA040` | Small accents and badges only; never text |
+| `info` (pending) | `#0B6E86` (teal) | `#6FD3E6` | Pending approval |
+| `warn` (held) | `#8F5700` | `#F0BC62` | Temporarily held, balance due |
+| `danger` | `#B3261E` | `#FF9086` | Errors, cancel |
+| `booked` | `#9AA0BC` | `#46507F` | Booked slots (desaturated) |
 
 Contrast: all text pairs ≥ 4.5:1; status never encoded by color alone (icon + label too).
 
@@ -963,7 +966,7 @@ Labels on every touchable (`accessibilityLabel`, `accessibilityRole`), focus ord
 ### 14.3 Compliance notes (not legal advice — verify with a professional)
 - **Review rule**: hiding 1–3★ publicly is the client's rule; it may be viewed as at odds with India's BIS IS 19000:2022 guidance on online consumer reviews and with rules against misleading practices. Mitigation: mandatory disclosure (section 7). Keep a config flag to show all reviews later without code changes.
 - **GST** on hall rentals: configurable; confirm with a CA.
-- **Direct UPI**: payments go to each manager's own account; Mantapa is not a payment intermediary. Terms must say so (docs/legal).
+- **Direct UPI**: payments go to each manager's own account; Eventora is not a payment intermediary. Terms must say so (docs/legal).
 
 ---
 

@@ -1,5 +1,9 @@
+import { getDateLocale } from '@mantapa/shared';
+
+import i18n from '@/i18n';
 import { storage } from '@/lib/storage';
 
+import { deviceLanguage, useLanguageStore } from '../language';
 import { useBookingDraft } from '../booking-draft';
 import { useModeStore } from '../mode';
 import { useThemeStore } from '../theme';
@@ -67,5 +71,25 @@ describe('booking draft idempotency key', () => {
     draft().startDraft('hall-1');
     draft().reset();
     expect(draft().idempotencyKey).toBeNull();
+  });
+});
+
+describe('language store', () => {
+  it('defaults to a supported device language, else English', () => {
+    expect(deviceLanguage('kn')).toBe('kn');
+    expect(deviceLanguage('hi')).toBe('hi');
+    expect(deviceLanguage('fr')).toBe('en');
+    expect(deviceLanguage(null)).toBe('en');
+  });
+
+  it('persists the choice and switches i18next and the date locale at once', () => {
+    useLanguageStore.getState().setLanguage('kn');
+    expect(JSON.parse(storage.getString('language')!).state.language).toBe('kn');
+    expect(i18n.language).toBe('kn');
+    expect(i18n.t('tabs.profile')).not.toBe('Profile');
+    expect(getDateLocale()?.code).toBe('kn');
+    useLanguageStore.getState().setLanguage('en');
+    expect(i18n.t('tabs.profile')).toBe('Profile');
+    expect(getDateLocale()).toBeUndefined();
   });
 });

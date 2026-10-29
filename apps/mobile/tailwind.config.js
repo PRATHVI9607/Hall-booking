@@ -1,4 +1,4 @@
-// "Monsoon Calm" (PRD §13). Values mirror src/theme/tokens.ts; tokens.test.ts checks they match.
+// Eventora brand (PRD §13). Values mirror src/theme/tokens.ts; tokens.test.ts checks they match.
 const token = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
 const names = [
   'bg',
@@ -9,6 +9,7 @@ const names = [
   'line',
   'accent',
   'accent-ink',
+  'highlight',
   'info',
   'warn',
   'danger',

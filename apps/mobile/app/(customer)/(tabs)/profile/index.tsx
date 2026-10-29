@@ -13,6 +13,7 @@ import { useRef } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { LanguageSwitch } from '@/components/domain/language-switch';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Chip } from '@/components/ui/chip';
@@ -107,6 +108,11 @@ export default function Profile() {
             onPress={() => setPreference(theme)}
           />
         ))}
+      </View>
+
+      <SectionHeader title={t('language.title')} />
+      <View className="pt-2">
+        <LanguageSwitch />
       </View>
 
       {user ? (

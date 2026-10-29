@@ -8,31 +8,31 @@ Source facts: PRD.md sections 3, 4, 5, 7, 14 and the UPI-direct payment model
 (the Razorpay sections of PRD.md are superseded).
 -->
 
-# Mantapa Privacy Policy
+# Eventora Privacy Policy
 
 **Effective date:** [EFFECTIVE DATE]
 
-Mantapa is an app for booking community and event halls. It is run by [BUSINESS LEGAL NAME], [REGISTERED ADDRESS] ("we", "us").
+Eventora is an app for booking community and event halls. It is run by Prasad, Nihal, Sagar and Preetham, Acharigundi Thota, Bankerkatta, Ambalpady, Udupi, Karnataka 576101 ("we", "us").
 
 This policy explains what personal data we collect, why, who sees it, and how you control it. Under India's Digital Personal Data Protection Act, 2023 (DPDP Act), we are the "Data Fiduciary" and you are the "Data Principal".
 
 ## 1. The short version
 
 - We collect only what we need to run bookings, payment proofs, refunds and hall listings.
-- Mantapa never receives, holds or moves your money. You pay the booking advance directly to the hall manager's UPI ID, using your own UPI app.
+- Eventora never receives, holds or moves your money. You pay the booking advance directly to the hall manager's UPI ID, using your own UPI app.
 - We never see or store your UPI PIN, card number, CVV, bank password or bank login.
 - We do not sell your data. We show no ads. We do no ad tracking.
 - Your location stays on your phone.
 - Ratings of 1 to 3 stars are private to the hall's management. Ratings of 4 or 5 stars may be public.
 - You can see, fix or delete your data. You can withdraw consent at any time.
 
-## 2. Who can use Mantapa
+## 2. Who can use Eventora
 
-Mantapa is only for people aged 18 or over. We do not knowingly collect data from anyone under 18. If we learn that a child has made an account, we will delete it.
+Eventora is only for people aged 18 or over. We do not knowingly collect data from anyone under 18. If we learn that a child has made an account, we will delete it.
 
 ## 3. What we collect and why
 
-### If you use Mantapa (everyone)
+### If you use Eventora (everyone)
 
 - **Name, email and phone number.** To create your account, sign you in, send booking updates and let the hall contact you about your booking.
 - **Password.** Handled by our sign-in provider (Supabase Auth). It is stored only in a scrambled (hashed) form. We never see it.
@@ -50,7 +50,7 @@ Mantapa is only for people aged 18 or over. We do not knowingly collect data fro
 
 ### Payments and refunds (customers)
 
-Mantapa does not process payments. You pay the advance from your own UPI app to the hall manager's UPI ID. You pay the balance at the hall. To make this work, we collect:
+Eventora does not process payments. You pay the advance from your own UPI app to the hall manager's UPI ID. You pay the balance at the hall. To make this work, we collect:
 
 - **UTR (Unique Transaction Reference).** The 12-digit number your UPI app shows after you pay. To let the manager match your payment in their bank app.
 - **Payment screenshot.** A picture of the payment success screen from your UPI app. To prove payment and to settle disputes. Before you upload it, please hide your bank balance and full account number. We only need the amount, date and time, payee, and UTR.
@@ -90,7 +90,7 @@ To work faster and offline, the app keeps a copy of recent data on your phone. T
 - **Payment screenshots** are stored privately. Only you, the manager of the hall you booked, and our admins can open them.
 - **Nobody**, including us, can see your UPI PIN, card number, CVV or bank password. We never receive them.
 
-When you tap "Pay", Mantapa opens your chosen UPI app with the hall's UPI ID and the amount filled in. The payment happens inside that UPI app, under its own terms and privacy policy. Mantapa does not receive your payment data from it.
+When you tap "Pay", Eventora opens your chosen UPI app with the hall's UPI ID and the amount filled in. The payment happens inside that UPI app, under its own terms and privacy policy. Eventora does not receive your payment data from it.
 
 ## 6. Service providers we use
 
@@ -102,7 +102,7 @@ We share data only with these providers, and only so they can do their job for u
 - **Sentry**: crash reports, only if crash reporting is turned on. No personal data is included (see section 3).
 - **GitHub**: app downloads and updates, and encrypted database backups.
 
-Your data is stored with Supabase in [DATA REGION, e.g. Mumbai, India]. Expo, Google, GitHub and Sentry may process some data outside India, for example push tokens, sign-in details, encrypted backups and technical crash data. We transfer data outside India only to countries the Government of India has not restricted under the DPDP Act, and only with providers bound to protect it.
+Your data is stored with Supabase in Mumbai, India. Expo, Google, GitHub and Sentry may process some data outside India, for example push tokens, sign-in details, encrypted backups and technical crash data. We transfer data outside India only to countries the Government of India has not restricted under the DPDP Act, and only with providers bound to protect it.
 
 We may also share data if the law requires it, for example with tax authorities, courts or the police under a valid order.
 
@@ -137,7 +137,7 @@ Under the DPDP Act you can:
 - **Nominate** someone to use these rights for you if you die or cannot act yourself.
 - **Raise a grievance** with us (see section 12).
 
-To use any right, email [GRIEVANCE EMAIL] from your account email, or use **Profile → Help**. We may ask you to confirm who you are. We will reply within [RESPONSE TIME, e.g. 30 days].
+To use any right, email mantapa.app@gmail.com from your account email, or use **Profile → Help**. We may ask you to confirm who you are. We will reply within 30 days.
 
 ## 10. Withdrawing consent
 
@@ -145,7 +145,7 @@ Withdrawing consent is as easy as giving it:
 
 - **Push notifications**: turn them off in the app's notification settings or your phone settings.
 - **Location**: turn off location permission in your phone settings.
-- **Everything else**: delete your account (section 8), or email [GRIEVANCE EMAIL].
+- **Everything else**: delete your account (section 8), or email mantapa.app@gmail.com.
 
 After you withdraw, we stop using your data for that purpose. Anything done before stays lawful. If you withdraw consent for data we need to run bookings, you will not be able to keep using the app.
 
@@ -164,13 +164,13 @@ We follow reasonable security practices under the Information Technology Act, 20
 
 Our Grievance Officer answers questions about your data:
 
-- **Name:** [GRIEVANCE OFFICER NAME]
-- **Email:** [GRIEVANCE EMAIL]
-- **Address:** [REGISTERED ADDRESS]
+- **Name:** Nihal
+- **Email:** mantapa.app@gmail.com
+- **Address:** Acharigundi Thota, Bankerkatta, Ambalpady, Udupi, Karnataka 576101
 
 You can also reach us in the app at **Profile → Help**.
 
-We will respond to complaints within [RESPONSE TIME, e.g. 30 days], and never later than 90 days. If you are not satisfied with our answer, you can complain to the **Data Protection Board of India**.
+We will respond to complaints within 30 days, and never later than 90 days. If you are not satisfied with our answer, you can complain to the **Data Protection Board of India**.
 
 ## 13. Changes to this policy
 

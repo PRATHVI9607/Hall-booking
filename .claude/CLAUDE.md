@@ -1,4 +1,4 @@
-# Mantapa — Claude working rules
+# Eventora — Claude working rules
 
 Project spec: `PRD.md` (source of truth). Read the relevant section before changing anything.
 
@@ -20,6 +20,7 @@ Project spec: `PRD.md` (source of truth). Read the relevant section before chang
 
 - **Mobile-first, Android first.** No web/desktop work in v1.
 - **Light and fast** (PRD §12.4): arm64 APK ≤ 25 MB, cold start < 2 s, 60 fps lists on a ₹10k phone. No dependency outside PRD §12.1 without asking. Justify every new package.
+- **Brand**: Eventora logo palette (PRD §13): navy ink, royal-indigo accent, orange highlight for small accents only. Colours come from `apps/mobile/src/theme/tokens.ts`; no hardcoded hex.
 - **Accurate**: prices, dates, times and availability must be exact. Test every money/date path.
 
 ## Non-negotiable project rules (PRD §2.3, §9, §14)

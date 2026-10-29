@@ -8,44 +8,44 @@ Source facts: PRD.md sections 3, 4, 5, 7, 14 and the UPI-direct payment model
 (the Razorpay sections of PRD.md are superseded).
 -->
 
-# Mantapa Terms of Use
+# Eventora Terms of Use
 
 **Effective date:** [EFFECTIVE DATE]
 
-By creating an account or using Mantapa, you agree to these terms. If you do not agree, please do not use Mantapa.
+By creating an account or using Eventora, you agree to these terms. If you do not agree, please do not use Eventora.
 
 ## 1. Who we are
 
-Mantapa is an app that helps people find and book community and event halls. It is run by [BUSINESS LEGAL NAME], [REGISTERED ADDRESS] ("Mantapa", "we", "us").
+Eventora is an app that helps people find and book community and event halls. It is run by Prasad, Nihal, Sagar and Preetham, Acharigundi Thota, Bankerkatta, Ambalpady, Udupi, Karnataka 576101 ("Eventora", "we", "us").
 
 In these terms:
 
 - **Customer** means a person who books a hall.
 - **Manager** means a person who lists a hall and takes bookings for it.
-- **You** means any person using Mantapa, as a customer, a manager or both.
+- **You** means any person using Eventora, as a customer, a manager or both.
 
 Our [Privacy Policy](./privacy-policy.md) explains how we handle your personal data. It is part of these terms.
 
-## 2. Who can use Mantapa
+## 2. Who can use Eventora
 
 - You must be at least 18 years old and able to make a legal contract under Indian law.
 - If you list a hall, you must own it or have the legal right to rent it out.
-- If you use Mantapa for a business, society or trust, you confirm you are allowed to act for it.
+- If you use Eventora for a business, society or trust, you confirm you are allowed to act for it.
 
 ## 3. Your account
 
 - Give true and complete details, and keep them up to date.
 - Keep your password and sign-in methods safe. Do not share your account.
-- You are responsible for what happens in your account. Tell us at once at [GRIEVANCE EMAIL] if you think someone else is using it.
+- You are responsible for what happens in your account. Tell us at once at mantapa.app@gmail.com if you think someone else is using it.
 - You can delete your account in **Profile → Delete account**. You cannot delete it while you have a live booking, payment or refund, and you must have signed in recently.
 
-## 4. What Mantapa does, and does not do
+## 4. What Eventora does, and does not do
 
-Mantapa is an online platform. It connects customers with halls listed by managers. Under Indian law, Mantapa acts as an intermediary and a marketplace.
+Eventora is an online platform. It connects customers with halls listed by managers. Under Indian law, Eventora acts as an intermediary and a marketplace.
 
-- **The hall rental contract is between the customer and the manager.** Mantapa is not a party to it. Mantapa does not own, run or inspect halls, and does not provide the event services.
-- **Mantapa does not receive, hold or transfer money.** The customer pays the booking advance directly to the manager's UPI ID. The customer pays the balance directly at the hall.
-- **Mantapa charges no fees in this version of the app.** If we ever start charging, we will tell you in the app before the change applies.
+- **The hall rental contract is between the customer and the manager.** Eventora is not a party to it. Eventora does not own, run or inspect halls, and does not provide the event services.
+- **Eventora does not receive, hold or transfer money.** The customer pays the booking advance directly to the manager's UPI ID. The customer pays the balance directly at the hall.
+- **Eventora charges no fees in this version of the app.** If we ever start charging, we will tell you in the app before the change applies.
 - Managers write their own listings, prices, rules and cancellation policies. Our admins check halls before they go public, but we cannot guarantee every detail is correct.
 - Each hall page shows the hall's address and contact phone, so you know who you are dealing with.
 - Search results are ordered by the option you choose: relevance (how well a hall matches your search and filters), price, capacity or distance. No hall pays to be shown higher.
@@ -64,12 +64,12 @@ Prices are in Indian rupees. The price shown when you book is the price that app
 ## 6. Advance payment by UPI
 
 - The app shows the manager's UPI ID, payee name and QR code only while your booking is waiting for payment. You can tap to open your UPI app, or scan the QR code.
-- **Before you pay, check that the payee name in your UPI app matches the name shown in Mantapa.** If it does not match, do not pay. Contact us.
+- **Before you pay, check that the payee name in your UPI app matches the name shown in Eventora.** If it does not match, do not pay. Contact us.
 - Pay the exact advance amount shown.
 - After paying, submit the 12-digit UTR (Unique Transaction Reference) and a screenshot of the payment success screen. Hide your bank balance and full account number in the screenshot.
-- The manager checks their own bank or UPI app and then confirms or rejects. Mantapa does not check payments with any bank.
+- The manager checks their own bank or UPI app and then confirms or rejects. Eventora does not check payments with any bank.
 - If the manager rejects your proof but you have paid, raise a dispute through **Profile → Help**. A manager must return any money they received for a booking that is not confirmed.
-- Mantapa is not responsible for failed, delayed or wrong UPI payments, or for payments sent to the wrong UPI ID.
+- Eventora is not responsible for failed, delayed or wrong UPI payments, or for payments sent to the wrong UPI ID.
 
 **Fake proof is not allowed.** Submitting a fake, edited or someone else's UTR or screenshot, or falsely rejecting a real payment, will lead to suspension or closure of your account. We may also report it to the police and take legal action.
 
@@ -102,7 +102,7 @@ If you book a hall, you agree to:
 - **If the manager cancels a confirmed booking, you get your full advance back.**
 - Refunds are sent by the manager, by UPI, to the UPI ID you give. The manager must send it within 7 days of the cancellation and record the refund UTR in the app.
 - If you have not received your refund within that time, tap **"Refund not received"** in the app, or contact our Grievance Officer (section 16).
-- Mantapa can look into the matter, contact both sides, help them agree, and suspend or remove the manager's listings or account. **Mantapa cannot force any user to pay, and does not pay refunds itself**, because it never receives the money.
+- Eventora can look into the matter, contact both sides, help them agree, and suspend or remove the manager's listings or account. **Eventora cannot force any user to pay, and does not pay refunds itself**, because it never receives the money.
 - Any balance or deposit you paid at the hall is settled between you and the manager.
 
 ## 10. Reviews
@@ -119,7 +119,7 @@ If you book a hall, you agree to:
 
 You must not:
 
-- Break any law, or use Mantapa for any illegal event or purpose.
+- Break any law, or use Eventora for any illegal event or purpose.
 - Give false information, pretend to be someone else, or list a hall you have no right to rent.
 - Submit fake payment proof, or ask anyone to pay outside the advance and balance shown in the app to avoid these terms.
 - Harass, threaten or cheat other users, or misuse their contact details.
@@ -128,7 +128,7 @@ You must not:
 
 ## 12. Your content
 
-You keep ownership of the photos, descriptions, reviews and other content you add. You give us a free, non-exclusive, worldwide licence to store, copy, resize, show and share that content to run, show and promote Mantapa. This licence ends when the content is removed from Mantapa, except for copies we must keep under the law or in backups for a short time. You confirm you have the right to share the content you add. We may remove content that breaks these terms or the law.
+You keep ownership of the photos, descriptions, reviews and other content you add. You give us a free, non-exclusive, worldwide licence to store, copy, resize, show and share that content to run, show and promote Eventora. This licence ends when the content is removed from Eventora, except for copies we must keep under the law or in backups for a short time. You confirm you have the right to share the content you add. We may remove content that breaks these terms or the law.
 
 ## 13. Suspension and closing accounts
 
@@ -136,10 +136,10 @@ We may warn you, hide a listing or review, or suspend or close your account if y
 
 ## 14. Disclaimers and limits of liability
 
-- Mantapa is provided "as is". It may sometimes be unavailable or contain errors.
+- Eventora is provided "as is". It may sometimes be unavailable or contain errors.
 - We are not responsible for the condition of halls, the conduct of users, or events at a hall.
 - We are not responsible for payments between customers and managers, including advances, balances, deposits and refunds, because they never pass through us.
-- To the extent the law allows, we are not liable for indirect losses, such as lost profit or lost opportunity. To the extent the law allows, our total liability to you is limited to [LIABILITY CAP, e.g. ₹1,000].
+- To the extent the law allows, we are not liable for indirect losses, such as lost profit or lost opportunity. To the extent the law allows, our total liability to you is limited to ₹1,000.
 - **Nothing in these terms limits any liability that cannot be limited under Indian law**, or any right you have under the Consumer Protection Act, 2019.
 
 ## 15. Indemnity
@@ -150,9 +150,9 @@ If you break these terms or the law, and someone makes a claim against us becaus
 
 Our Grievance Officer handles complaints about the app, content, bookings, payments, refunds and your data:
 
-- **Name:** [GRIEVANCE OFFICER NAME]
-- **Email:** [GRIEVANCE EMAIL]
-- **Address:** [REGISTERED ADDRESS]
+- **Name:** Nihal
+- **Email:** mantapa.app@gmail.com
+- **Address:** Acharigundi Thota, Bankerkatta, Ambalpady, Udupi, Karnataka 576101
 - **In the app:** **Profile → Help**
 
 We will acknowledge your complaint within 24 hours and aim to resolve it within 15 days. If you ask us to remove content that is unlawful or breaks these terms, we will act on it within 72 hours, or sooner where the law requires. These times follow the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 and the Consumer Protection (E-Commerce) Rules, 2020.
@@ -161,12 +161,12 @@ If you are not satisfied, you may appeal to the Grievance Appellate Committee se
 
 ## 17. Governing law
 
-These terms are governed by the laws of India. Subject to your rights as a consumer, the courts at [CITY] have jurisdiction over disputes about these terms. If you are a consumer, you may also file a complaint with the consumer commission where you live or work.
+These terms are governed by the laws of India. Subject to your rights as a consumer, the courts at Udupi have jurisdiction over disputes about these terms. If you are a consumer, you may also file a complaint with the consumer commission where you live or work.
 
 ## 18. Changes to these terms
 
-If we make an important change to these terms, we will tell you in the app before it takes effect. If you keep using Mantapa after that, you accept the new terms. The effective date at the top shows the latest version.
+If we make an important change to these terms, we will tell you in the app before it takes effect. If you keep using Eventora after that, you accept the new terms. The effective date at the top shows the latest version.
 
 ## 19. Contact
 
-For anything else, email [GRIEVANCE EMAIL] or write to [BUSINESS LEGAL NAME], [REGISTERED ADDRESS].
+For anything else, email mantapa.app@gmail.com or write to Eventora, operated by Prasad, Nihal, Sagar and Preetham, Acharigundi Thota, Bankerkatta, Ambalpady, Udupi, Karnataka 576101.

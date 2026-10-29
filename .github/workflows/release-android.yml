@@ -120,9 +120,9 @@ jobs:
         run: |
           out=apps/mobile/android/app/build/outputs/apk/release
           mkdir dist
-          cp "$out/app-arm64-v8a-release.apk" "dist/mantapa-$TAG-arm64-v8a.apk"
-          cp "$out/app-universal-release.apk" "dist/mantapa-$TAG-universal.apk"
-          size=$(stat -c %s "dist/mantapa-$TAG-arm64-v8a.apk")
+          cp "$out/app-arm64-v8a-release.apk" "dist/eventora-$TAG-arm64-v8a.apk"
+          cp "$out/app-universal-release.apk" "dist/eventora-$TAG-universal.apk"
+          size=$(stat -c %s "dist/eventora-$TAG-arm64-v8a.apk")
           echo "arm64-v8a APK: $size bytes (limit $MAX_ARM64_BYTES)"
           if (( size > MAX_ARM64_BYTES )); then
             echo "::error::arm64-v8a APK is $size bytes, over the 25 MB budget"; exit 1
@@ -144,14 +144,14 @@ jobs:
             section 'Features' '^feat(\(|!|:)'
             section 'Fixes' '^fix(\(|!|:)'
             section 'Other changes' '^(perf|refactor|docs|build|ci|chore|test|style)(\(|!|:)'
-            printf '### Install\nDownload `mantapa-%s-arm64-v8a.apk` (most phones) or the universal APK, and verify it against `SHA256SUMS`. Enable "Install unknown apps" for your browser; Play Protect may warn for sideloaded apps, which is expected until the Play Store release. See docs/release.md.\n' "$TAG"
+            printf '### Install\nDownload `eventora-%s-arm64-v8a.apk` (most phones) or the universal APK, and verify it against `SHA256SUMS`. Enable "Install unknown apps" for your browser; Play Protect may warn for sideloaded apps, which is expected until the Play Store release. See docs/release.md.\n' "$TAG"
           } > notes.md
 
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$TAG" dist/* --verify-tag --title "Mantapa $TAG" --notes-file notes.md
+          gh release create "$TAG" dist/* --verify-tag --title "Eventora $TAG" --notes-file notes.md
 
       - name: Update prod app_config (latest version)
         env:
@@ -161,7 +161,7 @@ jobs:
           if [ -z "$SUPABASE_PROD_URL" ] || [ -z "$SUPABASE_PROD_SERVICE_ROLE_KEY" ]; then
             echo "SUPABASE_PROD_URL / SUPABASE_PROD_SERVICE_ROLE_KEY not set: skipping app_config update"; exit 0
           fi
-          apk_url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/mantapa-$TAG-arm64-v8a.apk"
+          apk_url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/eventora-$TAG-arm64-v8a.apk"
           jq -n --arg v "$VERSION_NAME" --arg u "$apk_url" \
             '[{key:"latest_version",value:$v},{key:"latest_apk_url",value:$u}]' > appconfig.json
           curl -sS --fail-with-body -X POST "$SUPABASE_PROD_URL/rest/v1/app_config?on_conflict=key" \

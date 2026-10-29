@@ -81,6 +81,26 @@
       "4": "Very strong"
     }
   },
+  "pin": {
+    "title": "Enter manager PIN",
+    "setTitle": "Set a manager PIN",
+    "setBody": "Choose a 4 to 6 digit PIN. You'll enter it to open manager mode on this phone.",
+    "enter": "Manager PIN",
+    "current": "Current PIN",
+    "new": "New PIN",
+    "confirm": "Confirm PIN",
+    "save": "Save PIN",
+    "unlock": "Unlock",
+    "forgot": "Forgot PIN?",
+    "invalid": "Use 4 to 6 digits.",
+    "mismatch": "The PINs don't match.",
+    "wrong_one": "Wrong PIN. {{count}} try left.",
+    "wrong_other": "Wrong PIN. {{count}} tries left.",
+    "locked": "Too many wrong tries. Try again in {{seconds}} s.",
+    "change": "Change manager PIN",
+    "changeBody": "The PIN locks manager mode on this phone.",
+    "changed": "PIN updated"
+  },
   "mode": {
     "toManager": "Switch to manager mode",
     "toCustomer": "Switch to customer mode"
@@ -91,14 +111,17 @@
     "light": "Light",
     "dark": "Dark"
   },
+  "language": {
+    "title": "Language"
+  },
   "offline": {
     "banner": "You're offline. Showing saved data."
   },
   "update": {
-    "requiredTitle": "Update Mantapa to continue",
+    "requiredTitle": "Update Eventora to continue",
     "requiredBody": "This version is no longer supported. Download the latest version to keep booking.",
     "download": "Download update",
-    "availableBanner": "A new version of Mantapa is available.",
+    "availableBanner": "A new version of Eventora is available.",
     "availableAction": "Get it",
     "dismiss": "Dismiss update notice"
   },
@@ -153,7 +176,7 @@
     "UNKNOWN": "Something went wrong on our side. Try again in a moment."
   },
   "welcome": {
-    "brand": "Mantapa",
+    "brand": "Eventora",
     "title": "Book a hall for your big day, without the phone calls.",
     "body": "See real dates, full prices and the hall's rules before you pay. Browse freely; sign in when you're ready to book.",
     "browse": "Browse halls first"
@@ -247,7 +270,7 @@
     "errorTitle": "Couldn't load halls",
     "useLocation": "Use my location for Nearest",
     "locationNote": "Used once to sort halls by distance. We never store your location.",
-    "locationDenied": "Location is off for Mantapa. Turn it on in Settings to sort by distance.",
+    "locationDenied": "Location is off for Eventora. Turn it on in Settings to sort by distance.",
     "locationFailed": "We couldn't get your location. Try again outside or near a window."
   },
   "food": {
@@ -299,7 +322,7 @@
     "openMaps": "Maps",
     "call": "Call",
     "whatsapp": "WhatsApp",
-    "whatsappText": "Hi, I found {{name}} on Mantapa and have a question.",
+    "whatsappText": "Hi, I found {{name}} on Eventora and have a question.",
     "checkDates": "Check dates",
     "loadError": "Couldn't load this hall",
     "notFoundTitle": "This hall isn't available",
@@ -469,21 +492,21 @@
     "refundReceived": "I received it",
     "refundNotReceived": "Not received",
     "refundNotReceivedTitle": "Refund not received?",
-    "refundNotReceivedBody": "Check your bank statement for UTR {{utr}} first. Tell us what you see; the Mantapa team will contact you and the hall.",
-    "refundNotReceivedCashBody": "The hall says it paid this refund in cash. Tell us what happened; the Mantapa team will contact you and the hall.",
+    "refundNotReceivedBody": "Check your bank statement for UTR {{utr}} first. Tell us what you see; the Eventora team will contact you and the hall.",
+    "refundNotReceivedCashBody": "The hall says it paid this refund in cash. Tell us what happened; the Eventora team will contact you and the hall.",
     "refundNote": "What happened",
     "refundThanks": "Thanks for confirming",
-    "refundReported": "Reported to the Mantapa team",
+    "refundReported": "Reported to the Eventora team",
     "paymentLine": "{{method}} · {{amount}} · {{status}}",
     "utrLine": "UTR {{utr}}",
     "rejectReason": "The hall says: {{reason}}",
     "dispute": "I paid, report a problem",
     "disputeTitle": "Report a payment problem",
-    "disputeBody": "If the money left your account, tell us. Keep your bank statement ready; the Mantapa team will check with the hall.",
+    "disputeBody": "If the money left your account, tell us. Keep your bank statement ready; the Eventora team will check with the hall.",
     "disputeNote": "What happened",
     "disputePlaceholder": "Paid ₹7,950 from SBI on 12 Nov, UTR 123456789012.",
-    "disputeSent": "Reported to the Mantapa team",
-    "disputeOpen": "Reported to the Mantapa team · open",
+    "disputeSent": "Reported to the Eventora team",
+    "disputeOpen": "Reported to the Eventora team · open",
     "disputeResolved": "Resolved: {{resolution}}",
     "addToCalendar": "Add to calendar",
     "method": {
@@ -523,7 +546,7 @@
     "bookingId": "Booking ID",
     "addToCalendar": "Add to calendar",
     "calendarTitle": "{{type}} at {{hall}}",
-    "calendarDetails": "Mantapa booking {{code}}",
+    "calendarDetails": "Eventora booking {{code}}",
     "done": "Done",
     "pickAnother": "Pick another slot",
     "expiredTitle": "Your hold ran out",
@@ -651,7 +674,7 @@
     "notifications": "Notifications",
     "hallOwners": "Hall owners",
     "listHall": "List your hall",
-    "listHallHint": "Rent out your hall on Mantapa",
+    "listHallHint": "Rent out your hall on Eventora",
     "listHallBody": "You'll get manager tools: your hall profile, calendar, requests and payments. Customers pay the advance straight to your UPI ID. Halls go live after we verify them. You can still book as a customer.",
     "listHallConfirm": "Start listing",
     "managerHint": "Your halls, calendar and requests",
@@ -660,7 +683,7 @@
     "signOut": "Sign out",
     "signedOut": "Signed out",
     "delete": "Delete account",
-    "version": "Mantapa {{version}}",
+    "version": "Eventora {{version}}",
     "phone": "Mobile number",
     "save": "Save",
     "saved": "Profile saved"
@@ -702,7 +725,8 @@
   },
   "legal": {
     "terms": "Terms of Service",
-    "privacy": "Privacy Policy"
+    "privacy": "Privacy Policy",
+    "englishNote": "The legal text is in English."
   },
   "deleteAccount": {
     "intro": "Deleting your account signs you out everywhere and can't be undone.",
@@ -897,7 +921,7 @@
       "holdMinutes": "Instant bookings: minutes to pay (15–120)",
       "windowHours": "Approved requests: hours to pay (1–72)",
       "reviewHours": "Hours you have to check a payment (6–72)",
-      "reviewHint": "We remind you halfway and tell the Mantapa team if you don't reply in time. Slots stay blocked until you decide."
+      "reviewHint": "We remind you halfway and tell the Eventora team if you don't reply in time. Slots stay blocked until you decide."
     }
   },
   "checklist": {
@@ -928,7 +952,7 @@
     "minutes": "{{m}} m",
     "sections": "Hall details",
     "preview": "See it as customers do",
-    "adminNote": "Note from the Mantapa team: {{note}}",
+    "adminNote": "Note from the Eventora team: {{note}}",
     "statusBody": {
       "draft": "Only you can see this hall. Finish the details and submit it for verification.",
       "pending_review": "Our team is checking your hall. We'll notify you when it's live.",
@@ -1025,7 +1049,7 @@
     "call": "Call",
     "callName": "Call {{name}}",
     "whatsapp": "WhatsApp",
-    "whatsappText": "Hello, this is about your booking {{code}} on Mantapa.",
+    "whatsappText": "Hello, this is about your booking {{code}} on Eventora.",
     "phoneHidden": "The customer's number shows once the booking is confirmed.",
     "advanceReceived": "Advance confirmed",
     "notYet": "Not yet",
@@ -1089,7 +1113,7 @@
     "setUpTotp": "Set up two-step verification",
     "verified": "Verified",
     "onlyTitle": "Admins only",
-    "onlyBody": "This area is for the Mantapa team.",
+    "onlyBody": "This area is for the Eventora team.",
     "verify": {
       "title": "Verification queue",
       "hint": "Approve or reject new halls",
@@ -1197,8 +1221,9 @@
     "title": "Pay by UPI",
     "amountFor": "Advance for {{hall}}",
     "payButton": "Pay {{price}} via UPI",
+    "payAmount": "Pay {{price}}",
     "noUpiApp": "No UPI app opened. Pay from another phone with the QR code, or send the money to the UPI ID below.",
-    "payHint": "Pay exactly {{price}} to {{payee}}. You pay the hall directly; Mantapa never holds your money.",
+    "payHint": "Pay exactly {{price}} to {{payee}}. You pay the hall directly; Eventora never holds your money.",
     "qrTitle": "Paying from another phone?",
     "qrBody": "Scan this QR code with any UPI app.",
     "qrA11y": "UPI QR code of {{payee}}",
@@ -1234,7 +1259,7 @@
     "utr": "UTR {{utr}}",
     "submitted": "Sent {{date}}",
     "replyWithin": "Check within {{time}}",
-    "overdue": "Overdue: the Mantapa team has been told",
+    "overdue": "Overdue: the Eventora team has been told",
     "screenshot": "View screenshot",
     "screenshotTitle": "Payment screenshot",
     "screenshotA11y": "Payment screenshot for {{code}}. Pinch to zoom.",
@@ -1265,7 +1290,7 @@
     "markSentFor": "Mark refund sent for {{code}}",
     "sentTitle": "Refund sent?",
     "sentBody": "Send {{amount}} by UPI first, then enter the UTR of that refund payment.",
-    "cashBody": "Hand {{amount}} to the customer in cash first. They confirm in the app that they got it; if they say no, the Mantapa team steps in.",
+    "cashBody": "Hand {{amount}} to the customer in cash first. They confirm in the app that they got it; if they say no, the Eventora team steps in.",
     "methodUpi": "UPI",
     "methodCash": "Cash at the hall",
     "cashConfirm": "Mark cash refund paid",

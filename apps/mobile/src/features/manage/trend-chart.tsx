@@ -1,4 +1,5 @@
 import { tz } from '@date-fns/tz';
+import { getDateLocale } from '@mantapa/shared';
 import { format } from 'date-fns';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -15,7 +16,7 @@ const TOP = 18;
 const BOTTOM = 20;
 
 const monthLabel = (month: string) =>
-  format(new Date(`${month}-01T00:00:00Z`), 'MMM', { in: tz('UTC') });
+  format(new Date(`${month}-01T00:00:00Z`), 'MMM', { in: tz('UTC'), locale: getDateLocale() });
 
 /**
  * Tiny monthly average-rating bar chart (PRD §4.3 Feedback). Bars scale 0–5★; empty months

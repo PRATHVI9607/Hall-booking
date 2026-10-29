@@ -1,5 +1,6 @@
 import { formatDate, formatINR, formatTime, formatTimeRange } from '@mantapa/shared';
 
+import { RECEIPT_LOGO } from './receipt-logo';
 import type { BookingDetail } from './types';
 
 const esc = (s: string) =>
@@ -37,13 +38,13 @@ export function receiptHtml(b: BookingDetail, generatedAt: Date = new Date()): s
   const due = b.total_paise - paidTotal;
   const address = [b.hall?.address, b.hall?.locality, b.hall?.city].filter(Boolean).join(', ');
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-body{font-family:sans-serif;color:#15201C;margin:32px;font-size:13px}
-h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:24px 0 8px}
-.muted{color:#5C6964}table{width:100%;border-collapse:collapse}
-td{padding:6px 0;border-bottom:1px solid #DCE3DF}.amt{text-align:right;font-variant-numeric:tabular-nums}
+body{font-family:sans-serif;color:#0A1650;margin:32px;font-size:13px}
+h1{font-size:20px;margin:0 0 4px}.brand{display:flex;align-items:center;gap:10px}.brand img{height:40px}h2{font-size:14px;margin:24px 0 8px}
+.muted{color:#515985}table{width:100%;border-collapse:collapse}
+td{padding:6px 0;border-bottom:1px solid #DDE1F2}.amt{text-align:right;font-variant-numeric:tabular-nums}
 .strong td{font-weight:600}
 </style></head><body>
-<h1>Mantapa booking receipt</h1>
+<div class="brand"><img src="${RECEIPT_LOGO}" alt=""><h1>Eventora booking receipt</h1></div>
 <div class="muted">Booking ID ${esc(b.code)} · Generated ${esc(formatDate(generatedAt, tz))}</div>
 <h2>${esc(b.hall?.name ?? '')}</h2>
 <div>${esc(address)}</div>

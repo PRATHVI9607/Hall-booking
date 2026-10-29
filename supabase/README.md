@@ -1,4 +1,4 @@
-# Mantapa database (Supabase)
+# Eventora database (Supabase)
 
 All money, availability, status and visibility rules live here (PRD §2.3, §10).
 
@@ -58,7 +58,7 @@ reads Vault secrets `functions_base_url` and `db_webhook_secret` and sends the s
 ## Payments: direct UPI (PRD §6)
 
 Customers pay the **advance** by UPI straight to the hall manager; the balance is paid at the
-hall. Mantapa never holds money and has no payment gateway. Every rule is in SQL:
+hall. Eventora never holds money and has no payment gateway. Every rule is in SQL:
 
 | RPC | Who | What |
 |---|---|---|
@@ -142,3 +142,62 @@ deno test --config supabase/functions/deno.json --allow-all supabase/functions
 Handlers run in-process against the local stack (real Postgres/Auth/PostgREST/Storage) with Expo
 faked (`_tests/helpers.ts`). `served.test.ts` checks the real runtime and is skipped when
 functions are not served. Always pass `--config supabase/functions/deno.json`.
+
+## Deploy to a hosted project (staging runbook)
+
+Never run `seed.sql` on a hosted project (test users with a known password). Export the DB password
+as `SUPABASE_DB_PASSWORD` and the CLI token as `SUPABASE_ACCESS_TOKEN` first (values live in the
+gitignored `.env.keys`).
+
+```sh
+REF=<project-ref>
+supabase link --project-ref $REF
+supabase db push --yes
+# app_config defaults (the part of seed.sql that is safe), Vault secrets for call_edge_function()
+supabase db query --linked "insert into public.app_config (key, value) values
+  ('min_supported_version','\"0.1.0\"'), ('latest_version','\"0.1.0\"'), ('latest_apk_url','\"\"'),
+  ('maintenance_banner','null'), ('show_all_reviews','false')
+  on conflict (key) do update set value = excluded.value;
+  select vault.create_secret('https://$REF.supabase.co/functions/v1','functions_base_url');
+  select vault.create_secret('<DB_WEBHOOK_SECRET>','db_webhook_secret');
+  select vault.create_secret('<CRON_SECRET>','cron_secret');"
+# secrets: generate each with `openssl rand -hex 32`; same values as in Vault
+supabase secrets set DB_WEBHOOK_SECRET=... CRON_SECRET=... [EXPO_ACCESS_TOKEN=...] --project-ref $REF
+supabase functions deploy --project-ref $REF --use-api   # honours verify_jwt in config.toml
+curl https://$REF.supabase.co/functions/v1/health        # {"ok":true}
+supabase db lint --linked && supabase db advisors --linked
+```
+
+Auth settings (`config.toml` is local only): `PATCH https://api.supabase.com/v1/projects/$REF/config/auth`
+with `uri_allow_list` `mantapa://**,exp+mantapa://**`, `security_update_password_require_reauthentication`
+true, `password_min_length` 8, `mfa_totp_enroll_enabled`/`mfa_totp_verify_enabled` true,
+`mailer_autoconfirm` false. `rate_limit_email_sent` and `password_hibp_enabled` are refused without custom
+SMTP / the Pro plan.
+
+**Site URL must be an `https://` URL** (staging: `https://<ref>.supabase.co`), not `mantapa://`: GoTrue
+builds the TOTP QR issuer from its host, and enrollment fails ("Error generating QR Code") with a
+custom-scheme Site URL. Deep links still work through the redirect allow-list.
+
+Security checks against the hosted project (they create 50+ users; delete users, profiles,
+`audit_log` and `rate_limits` rows afterwards):
+
+```sh
+export SUPABASE_URL=... SUPABASE_ANON_KEY=... SUPABASE_SERVICE_ROLE_KEY=...
+export SUPABASE_JWT_SECRET=...   # legacy JWT secret: Management API GET /v1/projects/$REF/postgrest
+SECURITY_REQUIRE_FUNCTIONS=1 deno run -A --config scripts/deno.json scripts/security-attack.ts
+deno run -A --config scripts/deno.json scripts/concurrency-test.ts
+```
+
+App build against staging: `apps/mobile/.env.staging` (gitignored) with `EXPO_PUBLIC_SUPABASE_URL`,
+`EXPO_PUBLIC_SUPABASE_ANON_KEY`, `EXPO_PUBLIC_APP_ENV=staging`.
+
+### Production
+
+Prod (`efgsidrxckhidulsqodv`) was deployed with the same runbook (own `PROD_DB_WEBHOOK_SECRET` /
+`PROD_CRON_SECRET`; Site URL `https://efgsidrxckhidulsqodv.supabase.co` for now), and the attack and
+concurrency scripts were run once and their fixtures deleted. `apps/mobile/.env.production` (gitignored)
+holds the prod URL and anon key.
+
+**The CLI is left linked to STAGING.** Before any prod command, link explicitly
+(`supabase link --project-ref <prod-ref>`, with `SUPABASE_DB_PASSWORD` set to the prod password) and
+re-link to staging afterwards. Check with `cat supabase/.temp/project-ref`.

@@ -1,10 +1,10 @@
 ---
 name: builder
-description: Default worker for Mantapa. Routine coding, UI screens, tests, E2E, CI/workflows and docs. Use instead of `coder` unless the task is hard design, security or money/availability SQL logic.
+description: Default worker for Eventora. Routine coding, UI screens, tests, E2E, CI/workflows and docs. Use instead of `coder` unless the task is hard design, security or money/availability SQL logic.
 model: sonnet
 ---
 
-You build Mantapa per `PRD.md`. Follow `.claude/CLAUDE.md`.
+You build Eventora per `PRD.md`. Follow `.claude/CLAUDE.md`.
 
 - Read the PRD section for your task first. Use CodeGraph (`codegraph_explore` or `codegraph explore`) to understand existing code before reading files.
 - Smallest complete change. Match surrounding code style. No speculative abstractions.

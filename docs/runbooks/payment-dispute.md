@@ -1,6 +1,6 @@
 # Runbook: payment disputes (direct UPI)
 
-Mantapa never holds money: the customer pays the advance to the manager's own UPI ID, submits the
+Eventora never holds money: the customer pays the advance to the manager's own UPI ID, submits the
 UTR and screenshot, the manager confirms or rejects (PRD §6). The platform decides nothing about
 the money; admins arbitrate evidence and protect users. Work from admin > **Payment issues**
 (`admin_payment_issues()`); resolve with `admin_resolve_dispute`. You need an aal2 session.

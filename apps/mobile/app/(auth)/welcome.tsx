@@ -3,6 +3,8 @@ import { useEffect } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { Logo } from '@/components/brand/logo';
+import { LanguageSwitch } from '@/components/domain/language-switch';
 import { Button } from '@/components/ui/button';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
@@ -16,15 +18,14 @@ export default function Welcome() {
   return (
     <Screen edges={['top', 'bottom']} className="justify-between py-section">
       <View className="flex-1 justify-center gap-4">
-        <Text variant="caption" tone="accent" className="font-semibold">
-          {t('welcome.brand')}
-        </Text>
+        <Logo size={220} label={t('welcome.brand')} />
         <Text variant="display" accessibilityRole="header">
           {t('welcome.title')}
         </Text>
         <Text tone="muted">{t('welcome.body')}</Text>
       </View>
       <View className="gap-3">
+        <LanguageSwitch />
         <Button label={t('auth.signUp')} onPress={() => router.replace('/sign-up')} />
         <Button
           variant="secondary"

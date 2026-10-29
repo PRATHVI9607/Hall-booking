@@ -1,11 +1,11 @@
--- Mantapa local seed (runs after migrations on `supabase db reset`). NOT for production.
+-- Eventora local seed (runs after migrations on `supabase db reset`). NOT for production.
 --
 -- Test users (password for all: Password123!, email confirmed):
 --   customer@mantapa.test   Priya Shetty     customer
 --   customer2@mantapa.test  Rahul Kamath     customer
 --   manager@mantapa.test    Suresh Bhat      manager of halls 1,2,3,5,7
 --   manager2@mantapa.test   Lakshmi Nayak    manager of halls 4,6,8,9
---   admin@mantapa.test      Admin Mantapa    admin (needs a TOTP factor = aal2 for admin RPCs)
+--   admin@mantapa.test      Admin Eventora    admin (needs a TOTP factor = aal2 for admin RPCs)
 --
 -- Hall photos: PLACEHOLDER rows only. hall_photos rows point at
 --   hall-photos/halls/{hall_id}/{n}.webp and {n}_thumb.webp
@@ -36,7 +36,7 @@ select '00000000-0000-0000-0000-000000000000', u.id, 'authenticated', 'authentic
     ('11111111-1111-4111-8111-111111111112'::uuid, 'customer2@mantapa.test', 'Rahul Kamath'),
     ('22222222-2222-4222-8222-222222222221'::uuid, 'manager@mantapa.test',   'Suresh Bhat'),
     ('22222222-2222-4222-8222-222222222222'::uuid, 'manager2@mantapa.test',  'Lakshmi Nayak'),
-    ('33333333-3333-4333-8333-333333333331'::uuid, 'admin@mantapa.test',     'Admin Mantapa')
+    ('33333333-3333-4333-8333-333333333331'::uuid, 'admin@mantapa.test',     'Admin Eventora')
   ) as u(id, email, name);
 
 insert into auth.identities (provider_id, user_id, identity_data, provider, last_sign_in_at, created_at, updated_at)

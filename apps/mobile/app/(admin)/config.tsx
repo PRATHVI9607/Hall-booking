@@ -79,7 +79,7 @@ function ConfigForm({ initial }: { initial: ConfigValues }) {
         control={control}
         name="latest_apk_url"
         label={t('admin.config.apkUrl')}
-        placeholder="https://github.com/…/mantapa.apk"
+        placeholder="https://github.com/…/event-ease.apk"
         autoCapitalize="none"
         autoCorrect={false}
         keyboardType="url"

@@ -2,6 +2,8 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 import en from './en.json';
+import hi from './hi.json';
+import kn from './kn.json';
 
 const root = join(__dirname, '../..');
 
@@ -38,5 +40,37 @@ describe('i18n keys', () => {
 
   it('has English copy for every key the app uses', () => {
     expect([...used].filter((key) => !has(key)).sort()).toEqual([]);
+  });
+});
+
+type Tree = { [key: string]: string | Tree };
+
+function leaves(node: Tree, prefix = ''): [string, string][] {
+  return Object.entries(node).flatMap(([k, v]) =>
+    typeof v === 'string'
+      ? [[`${prefix}${k}`, v] as [string, string]]
+      : leaves(v, `${prefix}${k}.`),
+  );
+}
+
+const tokens = (text: string) => (text.match(/\{\{[^}]+\}\}/g) ?? []).sort();
+
+describe.each([
+  ['kn', kn],
+  ['hi', hi],
+])('%s translations', (_name, locale) => {
+  const base = new Map(leaves(en as Tree));
+  const other = new Map(leaves(locale as Tree));
+
+  it('has exactly the keys of en.json', () => {
+    expect([...base.keys()].filter((k) => !other.has(k))).toEqual([]);
+    expect([...other.keys()].filter((k) => !base.has(k))).toEqual([]);
+  });
+
+  it('keeps every {{placeholder}} and has no empty text', () => {
+    const bad = [...base].filter(
+      ([k, v]) => !other.get(k)?.trim() || tokens(other.get(k) ?? '').join() !== tokens(v).join(),
+    );
+    expect(bad.map(([k]) => k)).toEqual([]);
   });
 });

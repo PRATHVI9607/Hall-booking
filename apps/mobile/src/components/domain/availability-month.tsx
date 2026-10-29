@@ -1,4 +1,5 @@
 import { tz } from '@date-fns/tz';
+import { getDateLocale } from '@mantapa/shared';
 import { format } from 'date-fns';
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
@@ -82,7 +83,7 @@ const DayCell = memo(function DayCell({
   const dim =
     !view || view.status === 'past' || view.status === 'closed' || view.status === 'booked';
   const label = [
-    format(utcDate(date), 'EEEE, d MMMM', utc),
+    format(utcDate(date), 'EEEE, d MMMM', { ...utc, locale: getDateLocale() }),
     isToday ? t('calendar.today') : null,
     view ? t(`calendar.status.${view.status}`) : t('common.loading'),
     view && view.total > 0 && TAPPABLE.has(view.status)
@@ -258,7 +259,7 @@ export function AvailabilityMonth({
   const weekdays = useMemo(
     () =>
       Array.from({ length: 7 }, (_, i) =>
-        format(new Date(Date.UTC(2024, 0, 1 + i)), 'EEEEEE', utc),
+        format(new Date(Date.UTC(2024, 0, 1 + i)), 'EEEEEE', { ...utc, locale: getDateLocale() }),
       ),
     [],
   );
@@ -285,7 +286,7 @@ export function AvailabilityMonth({
       <View className="flex-row items-center justify-between px-2">
         {arrow(-1)}
         <Text variant="heading" accessibilityRole="header" accessibilityLiveRegion="polite">
-          {format(utcDate(`${month}-01`), 'MMMM yyyy', utc)}
+          {format(utcDate(`${month}-01`), 'MMMM yyyy', { ...utc, locale: getDateLocale() })}
         </Text>
         {arrow(1)}
       </View>

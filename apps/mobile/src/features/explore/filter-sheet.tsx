@@ -1,14 +1,14 @@
-import { addLocalDays, formatDay, todayIn } from '@mantapa/shared';
+import { todayIn } from '@mantapa/shared';
 import * as Location from 'expo-location';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { Text } from '@/components/ui/text';
 import { toast } from '@/components/ui/toast';
+import { DateCalendar } from '@/features/explore/date-calendar';
 import { EVENT_TYPES, FACILITIES, facilityLabel } from '@/features/halls/facilities';
 import type { FoodMode, HallFilters, SortKey } from '@/features/halls/types';
 import { formatINR } from '@/lib/format';
@@ -93,10 +93,6 @@ type Props = {
 /** One filter section at a time; every tap applies immediately. */
 export function FilterSheetContent({ section, filters, onChange, onDone }: Props) {
   const { t } = useTranslation();
-  const dates = useMemo(() => {
-    const today = todayIn();
-    return Array.from({ length: 60 }, (_, i) => addLocalDays(today, i));
-  }, []);
 
   const row = (children: React.ReactNode) => (
     <View className="flex-row flex-wrap gap-2">{children}</View>
@@ -106,25 +102,11 @@ export function FilterSheetContent({ section, filters, onChange, onDone }: Props
     switch (section) {
       case 'date':
         return (
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerClassName="gap-2"
-          >
-            <Chip
-              label={t('explore.anyDate')}
-              selected={!filters.date}
-              onPress={() => onChange({ date: null })}
-            />
-            {dates.map((d) => (
-              <Chip
-                key={d}
-                label={formatDay(d)}
-                selected={filters.date === d}
-                onPress={() => onChange({ date: d })}
-              />
-            ))}
-          </ScrollView>
+          <DateCalendar
+            today={todayIn()}
+            selected={filters.date}
+            onSelect={(date) => onChange({ date })}
+          />
         );
       case 'guests':
         return row(

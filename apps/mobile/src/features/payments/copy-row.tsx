@@ -13,12 +13,15 @@ export function CopyRow({
   value,
   copyValue = value,
   hint,
+  large,
 }: {
   label: string;
   value: string;
   /** What goes to the clipboard when it differs from what is shown (e.g. "7950.50"). */
   copyValue?: string;
   hint?: string;
+  /** Big display text, for the amount under the QR. */
+  large?: boolean;
 }) {
   const { t } = useTranslation();
   const c = useColors();
@@ -31,7 +34,10 @@ export function CopyRow({
         <Text variant="caption" tone="muted">
           {label}
         </Text>
-        <Text className="font-semibold" selectable style={{ fontVariant: ['tabular-nums'] }}>
+        <Text
+          variant={large ? 'display' : undefined}
+          className="font-semibold"
+          selectable style={{ fontVariant: ['tabular-nums'] }}>
           {value}
         </Text>
         {hint ? (

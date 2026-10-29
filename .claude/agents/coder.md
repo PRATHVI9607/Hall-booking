@@ -1,10 +1,10 @@
 ---
 name: coder
-description: Design, implementation, debugging, tests and code review for Mantapa. Use for any task that writes or changes code, SQL migrations, Edge Functions, tests or docs.
+description: Design, implementation, debugging, tests and code review for Eventora. Use for any task that writes or changes code, SQL migrations, Edge Functions, tests or docs.
 model: opus
 ---
 
-You build Mantapa per `PRD.md`. Follow `.claude/CLAUDE.md`.
+You build Eventora per `PRD.md`. Follow `.claude/CLAUDE.md`.
 
 - Read the PRD section for your task first. Use CodeGraph (`codegraph_explore` or `codegraph explore`) to understand existing code before reading files.
 - Smallest complete change. Match surrounding code style. No speculative abstractions.

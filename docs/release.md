@@ -1,4 +1,4 @@
-# Releasing Mantapa (Android)
+# Releasing Eventora (Android)
 
 Workflows: `.github/workflows/release-android.yml` (APKs), `keepalive.yml`, `backup.yml`.
 Spec: PRD §19, §20. Runbooks: `docs/runbooks/`.
@@ -83,7 +83,7 @@ in the workflow's prebuild step.
 
 ## Installing the APK (users)
 
-1. Open the GitHub Releases page on the phone, download `mantapa-vX.Y.Z-arm64-v8a.apk` (use the
+1. Open the GitHub Releases page on the phone, download `eventora-vX.Y.Z-arm64-v8a.apk` (use the
    universal APK if the phone is 32-bit).
 2. Android asks to allow "Install unknown apps" for the browser: allow it for that app.
 3. Play Protect may warn the app is unrecognised. Choose "More details" > "Install anyway". This

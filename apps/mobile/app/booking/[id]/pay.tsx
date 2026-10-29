@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { formatINR, parseErrorCode, upiAmount, upiPayUrl } from '@mantapa/shared';
+import { formatINR, parseErrorCode, upiPayUrl } from '@mantapa/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
@@ -37,6 +37,7 @@ import { PushOffer } from '@/features/notifications/push-offer';
 import { useHoldReminder } from '@/features/notifications/use-hold-reminder';
 import { type PaymentDetails, submitProof, uploadProof } from '@/features/payments/api';
 import { CopyRow } from '@/features/payments/copy-row';
+import { QrPayInfo } from '@/features/payments/qr-pay-info';
 import { paymentKeys, usePaymentDetails, useSignedUrl } from '@/features/payments/hooks';
 import { type ProofInput, proofSchema } from '@/features/payments/schemas';
 import { errorMessage } from '@/lib/errors';
@@ -233,8 +234,8 @@ function PayForm({ b, d }: { b: BookingDetail; d: PaymentDetails }) {
             </Text>
             <Text className="font-semibold">{d.payee_name}</Text>
           </View>
-          <CopyRow label={t('pay.amount')} value={price} copyValue={upiAmount(d.amount_paise)} />
-          <CopyRow label={t('pay.note')} value={d.booking_code} hint={t('pay.noteHint')} />
+          {/* Amount + code sit under the QR; without a QR they go here instead. */}
+          {d.qr_path ? null : <QrPayInfo d={d} />}
         </Card>
 
         {d.qr_path ? (
@@ -259,6 +260,7 @@ function PayForm({ b, d }: { b: BookingDetail; d: PaymentDetails }) {
               ) : (
                 <Skeleton className="h-60 w-60" />
               )}
+              <QrPayInfo d={d} />
             </Card>
           </>
         ) : null}

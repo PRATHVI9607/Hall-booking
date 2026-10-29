@@ -1,5 +1,5 @@
 /**
- * Every error code in Mantapa, defined once (PRD §11, §16).
+ * Every error code in Eventora, defined once (PRD §11, §16).
  * SQL raises the bare code (`raise exception 'SLOT_TAKEN'`); Edge Functions return
  * `{ error: { code, message } }`. The app maps codes to final copy in one file.
  */

@@ -23,13 +23,18 @@ function Inline({ text }: { text: string }) {
 
 /** Terms and Privacy, rendered from docs/legal/*.md (bundled by scripts/gen-legal.mjs). */
 export default function Legal() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { doc } = useLocalSearchParams<{ doc: string }>();
   const kind = doc === 'privacy' ? 'privacy' : 'terms';
   const blocks = useMemo(() => parseLegal(legalDocs[kind]), [kind]);
   return (
     <Screen scroll className="gap-3 pb-section">
       <TopBar title={t(`legal.${kind}`)} />
+      {i18n.language !== 'en' ? (
+        <Text variant="secondary" tone="muted">
+          {t('legal.englishNote')}
+        </Text>
+      ) : null}
       {blocks.map((b, i) => {
         if (b.type === 'heading') {
           return (

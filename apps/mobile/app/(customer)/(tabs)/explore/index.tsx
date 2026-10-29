@@ -10,6 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { Logo } from '@/components/brand/logo';
 import { HallCard } from '@/components/domain/hall-card';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -202,9 +203,12 @@ export default function Explore() {
     <Screen offlineLabel={t('explore.offline')}>
       <View className="-mx-gutter flex-1">
         <View className="gap-3 px-gutter pb-3 pt-2">
-          <Text variant="title" accessibilityRole="header">
-            {t('explore.title')}
-          </Text>
+          <View className="flex-row items-center gap-2">
+            <Logo variant="mark" size={28} />
+            <Text variant="title" accessibilityRole="header">
+              {t('explore.title')}
+            </Text>
+          </View>
           <View className="min-h-12 flex-row items-center rounded-input border border-line bg-surface-2 pl-3">
             <Search color={c['ink-muted']} size={18} />
             <TextInput

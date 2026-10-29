@@ -1,14 +1,25 @@
 import { TZDate, tz } from '@date-fns/tz';
-import { format } from 'date-fns';
+import { format, type Locale } from 'date-fns';
 
 /** Halls default to India time; every instant is stored as timestamptz (UTC). */
 export const DEFAULT_TIMEZONE = 'Asia/Kolkata';
+
+let locale: Locale | undefined;
+
+/** Locale for month and weekday names (date-fns). The app sets it from the chosen language. */
+export function setDateLocale(next: Locale | undefined): void {
+  locale = next;
+}
+
+export function getDateLocale(): Locale | undefined {
+  return locale;
+}
 
 type Instant = Date | string | number;
 
 /** "Sat, 14 Nov 2026" in the hall's timezone. */
 export function formatDate(instant: Instant, timeZone: string = DEFAULT_TIMEZONE): string {
-  return format(instant, 'EEE, d MMM yyyy', { in: tz(timeZone) });
+  return format(instant, 'EEE, d MMM yyyy', { in: tz(timeZone), locale });
 }
 
 /** "6:00 pm" in the hall's timezone. */
@@ -40,6 +51,7 @@ export function formatDay(date: LocalDate, withYear = false): string {
   // Format in UTC so the device timezone can never shift the calendar date.
   return format(new Date(Date.UTC(y, m - 1, d)), withYear ? 'EEE, d MMM yyyy' : 'EEE, d MMM', {
     in: tz('UTC'),
+    locale,
   });
 }
 

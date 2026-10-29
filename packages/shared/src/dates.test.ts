@@ -1,3 +1,4 @@
+import { hi } from 'date-fns/locale/hi';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -7,6 +8,7 @@ import {
   formatTime,
   formatTimeRange,
   formatWallClock,
+  setDateLocale,
   localInstant,
   todayIn,
 } from './dates.ts';
@@ -63,5 +65,20 @@ describe('local calendar helpers', () => {
     expect(todayIn('UTC', '2026-11-14T18:30:00Z')).toBe('2026-11-14');
     expect(addLocalDays('2026-11-30', 1)).toBe('2026-12-01');
     expect(addLocalDays('2026-01-01', -1)).toBe('2025-12-31');
+  });
+});
+
+describe('date locale', () => {
+  it('translates month and weekday names, keeps the hall day', () => {
+    setDateLocale(hi);
+    try {
+      expect(formatDate('2026-11-14T06:00:00Z')).toBe(
+        `${hi.localize.day(6, { width: 'abbreviated' })}, 14 ${hi.localize.month(10, { width: 'abbreviated' })} 2026`,
+      );
+      expect(formatDay('2026-11-14')).toContain(hi.localize.month(10, { width: 'abbreviated' }));
+    } finally {
+      setDateLocale(undefined);
+    }
+    expect(formatDate('2026-11-14T06:00:00Z')).toBe('Sat, 14 Nov 2026');
   });
 });

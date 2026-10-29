@@ -1,37 +1,39 @@
 /**
- * "Monsoon Calm" design tokens (PRD §13). Mirrors tailwind.config.js and global.css for code
+ * "Eventora" brand design tokens (sampled from the logo) (PRD §13). Mirrors tailwind.config.js and global.css for code
  * that cannot use class names (Reanimated, SVG). src/theme/tokens.test.ts keeps them in sync.
- * Light `info` and `warn` are a shade darker than the PRD table so text on bg/surface/surface-2
- * meets 4.5:1 (PRD §13.1); src/theme/contrast.test.ts checks every text pair.
+ * `highlight` (orange) is for small accents and badges only, never text. src/theme/contrast.test.ts
+ * checks every text pair >= 4.5:1.
  */
 export const colors = {
   light: {
-    bg: '#F4F6F5',
+    bg: '#F6F7FD',
     surface: '#FFFFFF',
-    'surface-2': '#EAEFEC',
-    ink: '#15201C',
-    'ink-muted': '#5C6964',
-    line: '#DCE3DF',
-    accent: '#2E6A55',
+    'surface-2': '#ECEFFA',
+    ink: '#0A1650',
+    'ink-muted': '#515985',
+    line: '#DDE1F2',
+    accent: '#3238C8',
     'accent-ink': '#FFFFFF',
-    info: '#586B9E',
-    warn: '#976010',
-    danger: '#B3412F',
-    booked: '#9AA6A1',
+    highlight: '#F58A0B',
+    info: '#0B6E86',
+    warn: '#8F5700',
+    danger: '#B3261E',
+    booked: '#9AA0BC',
   },
   dark: {
-    bg: '#0E1412',
-    surface: '#161D1A',
-    'surface-2': '#1E2723',
-    ink: '#E7EEEA',
-    'ink-muted': '#9AA8A2',
-    line: '#26302C',
-    accent: '#7CC4A4',
-    'accent-ink': '#0E1412',
-    info: '#9DB0E0',
-    warn: '#E3B46A',
-    danger: '#F08B78',
-    booked: '#4A5651',
+    bg: '#0B1030',
+    surface: '#131A40',
+    'surface-2': '#1B2350',
+    ink: '#E8EBFA',
+    'ink-muted': '#A3AAD0',
+    line: '#29326A',
+    accent: '#97A3FF',
+    'accent-ink': '#0B1030',
+    highlight: '#FFA040',
+    info: '#6FD3E6',
+    warn: '#F0BC62',
+    danger: '#FF9086',
+    booked: '#46507F',
   },
 } as const;
 

@@ -19,6 +19,7 @@ import { toast } from '@/components/ui/toast';
 import { TopBar } from '@/components/ui/top-bar';
 import { authErrorMessage, changePassword } from '@/features/auth/api';
 import { FormError } from '@/features/auth/auth-header';
+import { ChangePinSection } from '@/features/manager-lock/gate';
 import { StrengthMeter } from '@/features/auth/strength-meter';
 import {
   confirmTotpEnroll,
@@ -223,6 +224,8 @@ export default function Security() {
       <PasswordForm />
       <SectionHeader title={t('security.twoFactorTitle')} />
       <TwoFactor />
+      <SectionHeader title={t('pin.change')} />
+      <ChangePinSection />
     </Screen>
   );
 }

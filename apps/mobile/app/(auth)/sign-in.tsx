@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 
+import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 import { FormInput } from '@/components/ui/form-input';
 import { Screen } from '@/components/ui/screen';
@@ -45,6 +46,9 @@ export default function SignIn() {
   return (
     <Screen scroll edges={['top', 'bottom']} className="pb-section">
       <TopBar />
+      <View className="pt-2">
+        <Logo size={160} />
+      </View>
       <AuthHeader title={t('auth.signInTitle')} body={next ? t('auth.signInToBook') : undefined} />
       <View className="gap-4">
         <FormError message={error} />

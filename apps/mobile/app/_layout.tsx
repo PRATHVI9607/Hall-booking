@@ -13,6 +13,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Toaster } from '@/components/ui/toast';
 import { VersionGate } from '@/features/app-config/version-gate';
+import { ManagerPinGate } from '@/features/manager-lock/gate';
 import { startAuthListener } from '@/features/auth/listener';
 import { persistOptions, queryClient } from '@/lib/query';
 import { scrubEvent } from '@/lib/sentry-scrub';
@@ -65,17 +66,19 @@ export default function RootLayout() {
             <BottomSheetModalProvider>
               <StatusBar style="auto" />
               <VersionGate>
-                <Stack
-                  screenOptions={{
-                    headerShown: false,
-                    animation: reduceMotion ? 'none' : 'slide_from_right',
-                  }}
-                >
-                  <Stack.Screen
-                    name="hall/[id]/photos"
-                    options={{ animation: reduceMotion ? 'none' : 'fade' }}
-                  />
-                </Stack>
+                <ManagerPinGate>
+                  <Stack
+                    screenOptions={{
+                      headerShown: false,
+                      animation: reduceMotion ? 'none' : 'slide_from_right',
+                    }}
+                  >
+                    <Stack.Screen
+                      name="hall/[id]/photos"
+                      options={{ animation: reduceMotion ? 'none' : 'fade' }}
+                    />
+                  </Stack>
+                </ManagerPinGate>
               </VersionGate>
               <Toaster />
             </BottomSheetModalProvider>
