@@ -26,7 +26,7 @@ jobs:
   release:
     name: Build, sign, publish
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       # v0.2.0 ran out of disk: the RN native build needs ~20 GB; drop toolchains we never use.
       - name: Free disk space
