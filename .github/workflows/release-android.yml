@@ -35,6 +35,14 @@ jobs:
             /opt/hostedtoolcache/CodeQL /usr/local/lib/android/sdk/ndk/2[0-6]* /usr/share/swift
           sudo docker image prune -af >/dev/null 2>&1 || true
           df -h /
+      # The runner has ~7 GB RAM; the native build was OOM-killed ("lost communication"). Add swap.
+      - name: Add swap
+        run: |
+          sudo fallocate -l 8G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile >/dev/null
+          sudo swapon /swapfile
+          free -h
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: refs/tags/${{ inputs.tag || github.ref_name }}
@@ -119,9 +127,10 @@ jobs:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
+          CMAKE_BUILD_PARALLEL_LEVEL: '2' # cap native (CMake/Ninja) compile jobs
         run: |
           if [ -z "$SENTRY_AUTH_TOKEN" ]; then export SENTRY_DISABLE_AUTO_UPLOAD=true; fi
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
 
       - name: Collect, verify and checksum APKs
         run: |
